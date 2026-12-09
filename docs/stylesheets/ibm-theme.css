@@ -638,6 +638,10 @@
   .md-typeset .home-hero { padding-top: 2.2rem; padding-bottom: 2rem; }
   .md-typeset .home-hero h1 { font-size: 1.4rem; }
   .md-content { border-radius: 0; margin: 0; }
+  /* Lifecycle matrix is wider than a phone and .md-content clips overflow
+     (Material's scroll wrapper skips tables with a class): scroll it sideways instead. */
+  .md-typeset .lc-table { display: block; overflow-x: auto; }
+  .md-typeset .lc-table td:first-child { min-width: 9rem; }  /* product names wrap at spaces, not mid-word */
 }
 
 /* ─── Product anchors: keep the target clear of the sticky header ── */
