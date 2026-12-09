@@ -1,10 +1,15 @@
+---
+title: AI Lifecycle Overview - AI on LinuxONE
+description: Understand the complete AI lifecycle on IBM LinuxONE from data preparation and model training to deployment, serving, and governance.
+---
+
 # AI Lifecycle on IBM LinuxONE
 
 ## AI Lifecycle Overview { #overview }
 
 IBM offers a broad set of AI technologies for IBM LinuxONE. Many products support more than one stage of the AI lifecycle and often work together. Use the sections below to explore where each product is commonly used, understand how products relate to one another, and see common paths organizations take when building AI solutions.
 
-<div class="grid cards" markdown>
+<div class="grid cards clickable-cards" markdown>
 
 - **[Prepare Data](prepare-data.md)**
 
@@ -32,21 +37,87 @@ IBM offers a broad set of AI technologies for IBM LinuxONE. Many products suppor
 
 Explore which products and tools support each stage of the AI lifecycle on **LinuxONE**.
 
-| Product | Prepare Data | Build & Train Models | Deploy Models | Serve Models | AI Governance |
-|----|----|----|----|----|----|
-| [IBM Synthetic Data Sets](../products-tools/data-analytics.md#synthetic-data-sets) | ● |  |  |  |  |
-| [IBM Z Accelerated SnapML\*](../products-tools/ai-frameworks.md#snapml) |  | ★ |  |  |  |
-| [IBM Z Accelerated for TensorFlow\*](../products-tools/ai-frameworks.md#tensorflow) |  | ● | ★ |  |  |
-| [IBM Z Accelerated for PyTorch\*](../products-tools/ai-frameworks.md#pytorch) |  | ● | ★ |  |  |
-| [ONNX & IBM Z Deep Learning Compiler\*](../products-tools/model-formats.md#zdlc) |  |  | ● |  |  |
-| [IBM Z Accelerated Serving for TensorFlow\*](../products-tools/inference-serving.md#tf-serving) |  |  | ● | ● |  |
-| [IBM Z Accelerated for Triton Inference Server\*](../products-tools/inference-serving.md#triton) |  |  | ● | ★ |  |
-| [AI Optimizer for LinuxONE](../products-tools/ai-platforms.md#ai-optimizer) |  |  |  | ● |  |
-| [Red Hat OpenShift AI](../products-tools/ai-platforms.md#rhoai) | ● | ● | ● | ★ | TrustyAI |
-| [Red Hat AI Inference Server](../products-tools/inference-serving.md#rh-inference) |  |  |  | ● |  |
-| [watsonx.ai](../products-tools/ai-platforms.md#watsonx-ai) |  | ● | ● | ★ |  |
-| [watsonx.governance](../products-tools/ai-platforms.md#watsonx-governance) |  |  |  |  | ● |
+<style>
+.lc-table { width:100%; border-collapse:collapse; font-size:.6rem; }
+.lc-table th { background:#f4f4f4; color:#161616; font-weight:600; padding:.4rem .6rem; border:1px solid #e0e0e0; text-align:center; }
+.lc-table th:first-child { text-align:left; }
+.lc-table td { padding:.4rem .6rem; border:1px solid #e0e0e0; text-align:center; color:#161616; }
+.lc-table td:first-child { text-align:left; }
+/* Per-column solid blues — light to dark left to right */
+.lc-col1 { background:#e8f1ff; }
+.lc-col2 { background:#c4daff; }
+.lc-col3 { background:#74aaff; }
+.lc-col4 { background:#4589ff; }
+.lc-col5 { background:#0f62fe; color:#fff; }
+/* Stars always gold */
+.lc-star-light, .lc-star-dark { color:#f1a10d; font-size:.9rem; font-weight:700; }
+/* Label cells (Explainability, TrustyAI) */
+.lc-label { background:#0f62fe; color:#fff; font-weight:600; font-size:.6rem; }
+</style>
+
+<table class="lc-table">
+<thead>
+<tr>
+  <th>Product</th>
+  <th>Prepare Data</th>
+  <th>Build &amp; Train Models</th>
+  <th>Deploy Models</th>
+  <th>Serve Models</th>
+  <th>AI Governance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="../../products-tools/data-analytics/#synthetic-data-sets">IBM Synthetic Data Sets</a></td>
+  <td class="lc-col1"></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+  <td><a href="../../products-tools/ai-frameworks/#snapml">IBM Z Accelerated SnapML*</a></td>
+  <td></td><td class="lc-col2"><span class="lc-star-light">★</span></td><td></td><td></td><td></td>
+</tr>
+<tr>
+  <td><a href="../../products-tools/ai-frameworks/#tensorflow">IBM Z Accelerated for TensorFlow*</a></td>
+  <td></td><td class="lc-col2"></td><td class="lc-col3"><span class="lc-star-light">★</span></td><td></td><td></td>
+</tr>
+<tr>
+  <td><a href="../../products-tools/ai-frameworks/#pytorch">IBM Z Accelerated for PyTorch*</a></td>
+  <td></td><td class="lc-col2"></td><td class="lc-col3"><span class="lc-star-light">★</span></td><td></td><td></td>
+</tr>
+<tr>
+  <td><a href="../../products-tools/model-formats/#zdlc">ONNX &amp; IBM Z Deep Learning Compiler*</a></td>
+  <td></td><td></td><td class="lc-col3"></td><td></td><td></td>
+</tr>
+<tr>
+  <td><a href="../../products-tools/inference-serving/#tf-serving">IBM Z Accelerated Serving for TensorFlow*</a></td>
+  <td></td><td></td><td class="lc-col3"></td><td class="lc-col4"></td><td></td>
+</tr>
+<tr>
+  <td><a href="../../products-tools/inference-serving/#triton">IBM Z Accelerated for Triton Inference Server*</a></td>
+  <td></td><td></td><td class="lc-col3"></td><td class="lc-col4"><span class="lc-star-dark">★</span></td><td></td>
+</tr>
+<tr>
+  <td><a href="../../products-tools/ai-platforms/#ai-optimizer">AI Optimizer for LinuxONE</a></td>
+  <td></td><td></td><td></td><td class="lc-col4"></td><td></td>
+</tr>
+<tr>
+  <td><a href="../../products-tools/ai-platforms/#rhoai">Red Hat OpenShift AI</a></td>
+  <td class="lc-col1"></td><td class="lc-col2"></td><td class="lc-col3"></td><td class="lc-col4"><span class="lc-star-dark">★</span></td><td class="lc-label">TrustyAI</td>
+</tr>
+<tr>
+  <td><a href="../../products-tools/inference-serving/#rh-inference">Red Hat AI Inference Server</a></td>
+  <td></td><td></td><td></td><td class="lc-col4"></td><td></td>
+</tr>
+<tr>
+  <td><a href="../../products-tools/ai-platforms/#watsonx-ai">watsonx.ai</a></td>
+  <td></td><td class="lc-col2"></td><td class="lc-col3"></td><td class="lc-col4"><span class="lc-star-dark">★</span></td><td></td>
+</tr>
+<tr>
+  <td><a href="../../products-tools/ai-platforms/#watsonx-governance">watsonx.governance</a></td>
+  <td></td><td></td><td></td><td></td><td class="lc-col5"></td>
+</tr>
+</tbody>
+</table>
 
 **\*** Available in IBM Container Registry, with support included in AI Toolkit for IBM Z and IBM LinuxONE
 
-★ = Most used capability
+⭐ = Most used capability

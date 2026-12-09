@@ -1,4 +1,11 @@
+---
+title: AI Governance
+description: AI governance, monitoring, bias and drift detection, and compliance on IBM LinuxONE using watsonx.governance and TrustyAI on Red Hat OpenShift AI.
+---
+
 # AI Governance { #overview }
+
+## AI Governance
 
 AI governance is an ongoing stage of the AI lifecycle that focuses on monitoring, managing, and evaluating models after deployment. Common activities include tracking model performance, detecting drift, understanding model behavior, and supporting organizational governance and compliance requirements. IBM LinuxONE supports governance activities on the same platform where data and models reside.
 
@@ -6,7 +13,7 @@ Regulatory expectations around fairness, explainability, accountability, and aud
 
 ## What happens at this stage?
 
-<div class="grid cards" markdown>
+<div class="grid cards no-hover-cards" markdown>
 
 - **Detect drift**
 
@@ -34,11 +41,7 @@ Start with the governance capabilities available on IBM LinuxONE. The tools belo
 
 The following tools provide governance capabilities for models on IBM LinuxONE. TrustyAI runs directly within Red Hat OpenShift AI on IBM LinuxONE. watsonx.governance is now supported on IBM LinuxONE via IBM Software Hub 5.4.0 and is available both on-platform and off-platform.
 
-??? note "Keep deployed models accountable without leaving your OpenShift environment"
-
-    [Red Hat OpenShift AI](../products-tools/ai-platforms.md#rhoai)
-
-    Your models are deployed on Red Hat OpenShift AI on IBM LinuxONE and you need bias detection, explainability, drift monitoring, and LLM guardrails integrated into your containerized AI platform.
+??? note "Keep deployed models accountable without leaving your OpenShift environment · Red Hat OpenShift AI<br><span class='accordion-sub'>Your models are deployed on Red Hat OpenShift AI on IBM LinuxONE and you need bias detection, explainability, drift monitoring, and LLM guardrails integrated into your containerized AI platform.</span>"
 
     **→ Use TrustyAI within [Red Hat OpenShift AI](../products-tools/ai-platforms.md#rhoai).** TrustyAI is an open-source AI explainability and fairness toolkit integrated directly into Red Hat OpenShift AI on IBM LinuxONE. It provides continuous monitoring of deployed models, detects bias and drift, and enhances trust and accountability in AI systems.
 
@@ -49,11 +52,7 @@ The following tools provide governance capabilities for models on IBM LinuxONE. 
 
     *Common approach:* Deploy model through Red Hat OpenShift AI → Enable TrustyAI → Monitor predictions for bias, drift, and fairness → Generate explainability outputs for audit.
 
-??? note "Govern AI across your organization from the platform where your data lives"
-
-    [watsonx.governance](../products-tools/ai-platforms.md#watsonx-governance)
-
-    You want enterprise AI governance — model lineage tracking, fairness and drift monitoring, and audit documentation — running directly on IBM LinuxONE or across hybrid environments.
+??? note "Govern AI across your organization from the platform where your data lives · watsonx.governance<br><span class='accordion-sub'>You want enterprise AI governance — model lineage tracking, fairness and drift monitoring, and audit documentation — running directly on IBM LinuxONE or across hybrid environments.</span>"
 
     **→ Use [watsonx.governance](../products-tools/ai-platforms.md#watsonx-governance).** IBM watsonx.governance allows organizations to monitor, track, and govern AI models directly on the platform where your most sensitive data resides.
 
@@ -69,7 +68,7 @@ The following tools provide governance capabilities for models on IBM LinuxONE. 
 
 You've reached the end of the AI lifecycle. Governance feeds back into the beginning — monitoring results inform retraining decisions, which restart the train → optimize → deploy → serve cycle.
 
-<div class="grid cards" markdown>
+<div class="grid cards clickable-cards" markdown>
 
 - **[Use Cases & Solution Blueprints](../use-cases/use-cases.md)**
 
