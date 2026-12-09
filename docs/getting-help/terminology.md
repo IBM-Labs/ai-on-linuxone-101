@@ -1,6 +1,13 @@
+---
+title: Resources, Communities & Contacts - AI on LinuxONE
+description: Official documentation, community links, Redbooks, and contact information for AI on IBM LinuxONE.
+---
+
 # Resources & Contacts { #resources-contacts }
 
 A curated list of resources, links, and communities to help you get further with AI on IBM LinuxONE. If you need to reach out to our team, please email us at <aionz@us.ibm.com>.
+
+<div class="resources-tables" markdown>
 
 ## Official IBM Documentation & Webpages { #ibm-docs }
 
@@ -51,3 +58,5 @@ A curated list of resources, links, and communities to help you get further with
 ## Staying Current { #staying-current }
 
 AI on IBM LinuxONE evolves rapidly. To stay current with new capabilities, hardware announcements, and software updates, [subscribe to our community](https://community.ibm.com/community/user/groupz?CommunityKey=038560b2-e962-4500-b0b5-e3745175a065) for update blogs.
+
+</div>

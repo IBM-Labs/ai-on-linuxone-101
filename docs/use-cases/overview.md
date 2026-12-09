@@ -1,61 +1,69 @@
+---
+title: Use Cases & AI Entry Points - AI on LinuxONE
+description: Explore common AI entry points on IBM LinuxONE including turnkey and embedded ISV solutions, IBM and vendor models, and custom model development.
+---
+
 # Use Cases & AI Entry Points
 
 ## Overview { #overview }
 
 Organizations adopt AI on IBM LinuxONE differently based on their business goals, existing skills, and time-to-value requirements. Some deploy a pre-built turnkey solution, others lift and shift an existing model to take advantage of LinuxONE's hardware acceleration, and others build their own models end-to-end. Understanding these entry points helps you identify the right products, skills, and lifecycle stages for your AI journey.
 
-## The Three AI Entry Points { #ai-entry-points }
+### The Three AI Entry Points { #ai-entry-points }
 
 AI client engagements on IBM LinuxONE start from one of three entry points depending on your existing assets, skills, and goals. All three paths lead to AI insights infused into your business applications.
 
-1
 
-### Turnkey and Embedded AI ISV Solutions
+<div class="grid cards entry-point-cards" markdown>
 
-Pre-integrated & packaged solutions for specific business use cases.
+- **1 — Turnkey and Embedded AI ISV Solutions**
 
-Ecosystem partners offer pre-built AI solutions ready to deploy with minimal setup. These solutions embed AI directly into core banking and payments platforms or provide vendor-managed models purpose-built for specific domains — such as anti-money laundering and fraud detection.
+    *Pre-integrated & packaged solutions for specific business use cases.*
 
-#### When to choose this entry point
+    Ecosystem partners offer pre-built AI solutions ready to deploy with minimal setup. These solutions embed AI directly into core banking and payments platforms or provide vendor-managed models purpose-built for specific domains — such as anti-money laundering and fraud detection.
 
-- No data science skills in-house
-- Intend to shorten time to value
-- A proven, pre-built solution already exists for your use case
-- Prefer a managed or embedded AI experience
+    **When to choose this entry point**
 
-[Browse Turnkey and Embedded AI ISV Solutions →](../products-tools/turnkey-solutions.md)
+    - No data science skills in-house
+    - Intend to shorten time to value
+    - A proven, pre-built solution already exists for your use case
+    - Prefer a managed or embedded AI experience
 
-2
+    [Browse Turnkey and Embedded AI ISV Solutions →](../products-tools/turnkey-solutions.md)
 
-### Select a Model via IBM or Vendor
+- **2 — Select a Model via IBM or Vendor**
 
-Lift and shift an existing model to IBM LinuxONE inferencing acceleration.
+    *Lift and shift an existing model to IBM LinuxONE inferencing acceleration.*
 
-Choose a foundation model, open-source model, or vendor-supplied model and deploy it on IBM LinuxONE using IBM's inferencing infrastructure and hardware acceleration. No model training required — focus is on model formatting, serving, and integration.
+    Choose a foundation model, open-source model, or vendor-supplied model and deploy it on IBM LinuxONE using IBM's inferencing infrastructure and hardware acceleration. No model training required — focus is on model formatting, serving, and integration.
 
-#### When to choose this entry point
+    **When to choose this entry point**
 
-- No data science skills in-house but want to leverage existing models
-- Want to take advantage of inferencing acceleration on IBM LinuxONE
-- Deploying a foundation model or LLM for generative AI workloads
-- Moving models from another platform to LinuxONE
+    - No data science skills in-house but want to leverage existing models
+    - Want to take advantage of inferencing acceleration on IBM LinuxONE
+    - Deploying a foundation model or LLM for generative AI workloads
+    - Moving models from another platform to LinuxONE
 
-3
+- **3 — Build Your Own Model**
 
-### Build Your Own Model
+    *Full AI lifecycle — from your enterprise data to your deployed model.*
 
-Full AI lifecycle — from your enterprise data to your deployed model.
+    When no existing model meets your needs, build one. This entry point covers the full lifecycle: find and prepare data, train a model on your enterprise data, convert and optimize it, and serve it in production on IBM LinuxONE using hardware-accelerated inferencing.
 
-When no existing model meets your needs, build one. This entry point covers the full lifecycle: find and prepare data, train a model on your enterprise data, convert and optimize it, and serve it in production on IBM LinuxONE using hardware-accelerated inferencing.
+    **When to choose this entry point**
 
-#### When to choose this entry point
+    - Data science skills are available in-house
+    - Need higher control over model creation and training
+    - Existing models do not provide sufficient accuracy or coverage
+    - Want to leverage tool investment across multiple use cases
 
-- Data science skills are available in-house
-- Need higher control over model creation and training
-- Existing models do not provide sufficient accuracy or coverage
-- Want to leverage tool investment across multiple use cases
+</div>
 
-## Which Entry Point Is Right for You? { #which-entry-point }
+---
+
+### Which Entry Point Is Right for You? { #which-entry-point }
+
+<div class="no-row-hover" markdown>
 
 | If you want to… | Entry Point |
 |----|----|
@@ -63,11 +71,15 @@ When no existing model meets your needs, build one. This entry point covers the 
 | Deploy a proven IBM, open-source, or vendor model on LinuxONE hardware acceleration | 2 — Select a Model |
 | Train a model on your own data and own the full AI lifecycle | 3 — Build Your Own |
 
+</div>
+
 Once you've identified your entry point, explore the [AI Lifecycle](../prepare-data/lifecycle-overview.md) for implementation guidance, and [Products & Tools](../products-tools/overview.md) for a full catalog of available technologies on IBM LinuxONE.
+
+---
 
 ## Additional Use Case Resources { #next-steps }
 
-<div class="grid cards" markdown>
+<div class="grid cards clickable-cards" markdown>
 
 - **[Solution Blueprints — Coming Soon](use-cases.md)**
 

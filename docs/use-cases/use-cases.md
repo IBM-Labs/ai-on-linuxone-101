@@ -1,10 +1,17 @@
+---
+title: Solution Blueprints - AI on LinuxONE
+description: End-to-end AI solution blueprints for IBM LinuxONE are coming soon.
+---
+
 # Solution Blueprints { #ai-solution-patterns }
 
 End-to-end solution blueprints for AI on IBM LinuxONE are coming soon.
 
+---
+
 ## Additional Use Case Resources { #next-steps }
 
-<div class="grid cards" markdown>
+<div class="grid cards clickable-cards" markdown>
 
 - **[Additional Solution Blueprints](ai-solution-template.md)**
 
