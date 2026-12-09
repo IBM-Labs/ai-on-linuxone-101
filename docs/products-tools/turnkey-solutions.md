@@ -1,3 +1,8 @@
+---
+title: Turnkey & Embedded AI ISV Solutions on IBM LinuxONE
+description: Pre-built, ready-to-deploy AI solutions from IBM and partners for fraud detection, payments, AML, and enterprise workflows on IBM LinuxONE.
+---
+
 # Turnkey and Embedded AI ISV Solutions
 
 This page covers pre-built solutions from IBM and partners that run on IBM LinuxONE without requiring you to build a model from scratch. They are a good starting point if you have a specific use case and need a solution that is ready to deploy.
@@ -14,13 +19,15 @@ Not every organization approaches AI the same way. IBM LinuxONE supports three c
 
 This page covers **Pathway 1**. For Pathways 2 and 3, see the [AI Lifecycle](../prepare-data/lifecycle-overview.md) section.
 
-Turnkey and Embedded AI ISV Solutions
+<div class="section-divider"><span>Turnkey and Embedded AI ISV Solutions</span></div>
 
 ## ISV Ecosystem — What Are ISV Solutions? { #isv-overview }
 
 IBM provides the underlying AI infrastructure for IBM LinuxONE, including hardware accelerators, open-source frameworks, model optimization tools, and inference runtimes. **Independent Software Vendors (ISVs)** build on these capabilities to deliver AI applications tailored to specific business domains such as fraud detection, anti-money laundering, and customer experience.
 
 For organizations looking to adopt AI without building and maintaining their own models, ISV solutions can provide a direct path to production. These offerings typically include pre-built models, domain expertise, and deployment frameworks designed for specific business use cases.
+
+---
 
 ## Embedded AI Core Banking & Payment Solutions { #embedded-ai-solutions }
 
@@ -30,6 +37,8 @@ These solutions integrate with core banking, payments, and transaction processin
 |----|----|----|
 | [DXC UmbrellaFraud](https://www.luxoft.com/blog/luxoft-umbrellafraud-ai-ml-hogan-zbased-save-millions-100-coverage) | DXC Hogan / Card and Merchant System | Real-time fraud detection |
 | [Worldline Cardlink](https://community.ibm.com/community/user/blogs/demi-chen/2025/08/15/cardlink-next-on-ibm-z17-ai-fraud) | Worldline | Fraud detection |
+
+---
 
 ## ISV Packaged AI Solutions { #packaged-ai-solutions }
 
@@ -44,9 +53,11 @@ These are modular, standalone AI applications built by ecosystem partners that r
 | [Exponential AI](https://exponentialai.com/) | Claims/insurance workloads (real-time/batch) | Claims processing (e.g., healthcare) |
 | [Clari5](https://www.clari5.com/) | Majority of core banking & payments platform | Anti-money laundering & payments fraud |
 
-Explore other Products & Tools
+---
 
-<div class="grid cards" markdown>
+## Explore other Products & Tools
+
+<div class="grid cards clickable-cards neutral-border-cards" markdown>
 
 - **[Data & Analytics](data-analytics.md)**
 

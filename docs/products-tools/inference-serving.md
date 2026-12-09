@@ -1,83 +1,96 @@
+---
+title: AI Inference & Model Serving Runtimes - IBM LinuxONE
+description: AI serving runtimes for IBM LinuxONE, including Triton Inference Server, TensorFlow Serving, and Red Hat AI Inference Server.
+---
+
 # Inference & Serving
 
 Once a model is deployed, these are the runtimes that handle inference requests. IBM Z Accelerated for Triton Inference Server and IBM Z Accelerated Serving for TensorFlow target deep learning workloads on Telum, while Red Hat AI Inference Server is built for LLMs on Spyre.
 
-## Triton Inference Server for IBM LinuxONE { #triton }
+<div id="triton"></div>
 
-**AI Lifecycle:** [Serve Models](../serve-model/serve-model.md)
+??? note "IBM Z Accelerated for Triton Inference Server"
 
-Triton Inference Server is a model server open-sourced by NVIDIA. Triton Inference Server's primary business value lies in its ability to standardize enterprise AI deployment by running models from any framework—such as PyTorch, TensorFlow, or ONNX Runtime—on a single, unified platform. By maximizing hardware utilization through dynamic batching and concurrent model execution, it significantly cuts compute costs while delivering low-latency predictions. This flexibility and resource efficiency streamline MLOps workflows, allowing teams to scale high-throughput AI services in production without maintaining fragmented infrastructure. It is commonly used across a wide variety of platforms and architectures, including s390x (LinuxONE). On IBM LinuxONE, Triton can leverage AI frameworks that take advantage of both the SIMD architecture and the IBM Integrated Accelerator for AI (Neural Network Assist - NNPA).
+    **AI Lifecycle:** [Serve Models](../serve-model/serve-model.md)
 
-Triton Inference Server is a component of the AI Toolkit for IBM Z and LinuxONE, with container images available in the IBM Z and LinuxONE Container Image Registry.
+    Triton Inference Server is a model server open-sourced by NVIDIA. Triton Inference Server's primary business value lies in its ability to standardize enterprise AI deployment by running models from any framework—such as PyTorch, TensorFlow, or ONNX Runtime—on a single, unified platform. By maximizing hardware utilization through dynamic batching and concurrent model execution, it significantly cuts compute costs while delivering low-latency predictions. This flexibility and resource efficiency streamline MLOps workflows, allowing teams to scale high-throughput AI services in production without maintaining fragmented infrastructure. It is commonly used across a wide variety of platforms and architectures, including s390x (LinuxONE). On IBM LinuxONE, Triton can leverage AI frameworks that take advantage of both the SIMD architecture and the IBM Integrated Accelerator for AI (Neural Network Assist - NNPA).
 
-### Key Features
+    Triton Inference Server is a component of the AI Toolkit for IBM Z and LinuxONE, with container images available in the IBM Z and LinuxONE Container Image Registry.
 
-- Server-side micro-batching (Dynamic Batching) for throughput optimization
-- Support for multiple frameworks and model backends
-- Model version control and concurrent model execution
-- Metrics/Monitoring integration
-- Supports customization: new frameworks, rule integrations
+    #### Key Features
 
-### Supported Model Paths on IBM LinuxONE
+    - Server-side micro-batching (Dynamic Batching) for throughput optimization
+    - Support for multiple frameworks and model backends
+    - Model version control and concurrent model execution
+    - Metrics/Monitoring integration
+    - Supports customization: new frameworks, rule integrations
 
-Triton Inference Server is quite flexible and supports a wide variety of model types. It also has the ability to create custom model backends, which make it extremely flexible for a variety of scenarios. In our testing, we have focused on three primary paths which allow us to deploy models that can leverage the Integrated Accelerator for AI when deployed on Telum I and Telum II processors:
+    #### Supported Model Paths on IBM LinuxONE
 
-- Traditional ML models in PMML, ONNX, or JSON format, run using an IBM Snap ML C++ runtime
-- Deep learning models in ONNX format compiled with the IBM Z Deep Learning Compiler (zDLC)
-- PyTorch backend with Telum II support — enables real-world multi-model AI use cases on Telum II
+    Triton Inference Server is quite flexible and supports a wide variety of model types. It also has the ability to create custom model backends, which make it extremely flexible for a variety of scenarios. In our testing, we have focused on three primary paths which allow us to deploy models that can leverage the Integrated Accelerator for AI when deployed on Telum I and Telum II processors:
 
-### Getting Started
+    - Traditional ML models in PMML, ONNX, or JSON format, run using an IBM Snap ML C++ runtime
+    - Deep learning models in ONNX format compiled with the IBM Z Deep Learning Compiler (zDLC)
+    - PyTorch backend with Telum II support — enables real-world multi-model AI use cases on Telum II
 
-Triton Inference Server is a component of the AI Toolkit for IBM Z and LinuxONE. The AI Toolkit for IBM Z and IBM LinuxONE is designed to enable our clients to deploy and accelerate the adoption of popular open source AI frameworks on their z/OS® and IBM® LinuxONE platforms. The AI Toolkit follows a rigorous IBM Secure Engineering process that vets and scans open source AI-serving frameworks and IBM-certified containers for security vulnerabilities and validates compliance with industry regulations. Clients can also purchase IBM Elite Support for AI Toolkit for IBM Z and LinuxONE. These components of AI Toolkit for IBM Z and LinuxONE are freely available.
+    #### Getting Started
 
-Two channels are provided for customers to download and deploy Triton Inference Server for LinuxONE:
+    Triton Inference Server is a component of the AI Toolkit for IBM Z and LinuxONE. The AI Toolkit for IBM Z and IBM LinuxONE is designed to enable our clients to deploy and accelerate the adoption of popular open source AI frameworks on their z/OS® and IBM® LinuxONE platforms. The AI Toolkit follows a rigorous IBM Secure Engineering process that vets and scans open source AI-serving frameworks and IBM-certified containers for security vulnerabilities and validates compliance with industry regulations. Clients can also purchase IBM Elite Support for AI Toolkit for IBM Z and LinuxONE. These components of AI Toolkit for IBM Z and LinuxONE are freely available.
 
-- Red Hat Ecosystem Catalog: [IBM Z Accelerated for Triton™ Inference Server in Red Hat Ecosystem Catalog](https://catalog.redhat.com/en/software/container-stacks/detail/6a841823cd719546e3a3bf9c)
-- The AI Toolkit components are available in the IBM Z and LinuxONE Container Image Registry (ICR). Instructions for downloading IBM Z Accelerated for Triton Inference Server from ICR are available at the following link: [IBM Z and LinuxONE Container Image Registry](https://github.com/IBM/ibmz-accelerated-for-nvidia-triton-inference-server)
+    Two channels are provided for customers to download and deploy Triton Inference Server for LinuxONE:
 
-*(Steps listed are for IBM Z but can be replicated for LinuxONE)*
+    - Red Hat Ecosystem Catalog: [IBM Z Accelerated for Triton™ Inference Server in Red Hat Ecosystem Catalog](https://catalog.redhat.com/en/software/container-stacks/detail/6a841823cd719546e3a3bf9c)
+    - The AI Toolkit components are available in the IBM Z and LinuxONE Container Image Registry (ICR). Instructions for downloading IBM Z Accelerated for Triton Inference Server from ICR are available at the following link: [IBM Z and LinuxONE Container Image Registry](https://github.com/IBM/ibmz-accelerated-for-nvidia-triton-inference-server)
 
-## TensorFlow Serving for IBM LinuxONE { #tf-serving }
+    *(Steps listed are for IBM Z but can be replicated for LinuxONE)*
 
-**AI Lifecycle:** [Serve Models](../serve-model/serve-model.md)
+<div id="tf-serving"></div>
 
-With TensorFlow Serving, you can expose REST and gRPC endpoints for model inference requests, supporting high-throughput, low-latency inference serving on IBM LinuxONE for TensorFlow Models.
+??? note "IBM Z Accelerated Serving for TensorFlow"
 
-### Getting Started
+    **AI Lifecycle:** [Serve Models](../serve-model/serve-model.md)
 
-The recommended way to obtain TensorFlow Serving is to download prebuilt container images from the AI Toolkit for IBM Z and LinuxONE. The AI Toolkit follows a rigorous IBM Secure Engineering process that vets and scans open source AI-serving frameworks and IBM-certified containers for security vulnerabilities and validates compliance with industry regulations. Clients can also purchase IBM Elite Support for AI Toolkit for IBM Z and LinuxONE. These components are freely available in the IBM Z and LinuxONE Container Image Registry (ICR).
+    With TensorFlow Serving, you can expose REST and gRPC endpoints for model inference requests, supporting high-throughput, low-latency inference serving on IBM LinuxONE for TensorFlow Models.
 
-- [TensorFlow Serving on GitHub](https://github.com/IBM/ibmz-accelerated-serving-for-tensorflow)
+    #### Getting Started
 
-## Red Hat AI Inference Server { #rh-inference }
+    The recommended way to obtain TensorFlow Serving is to download prebuilt container images from the AI Toolkit for IBM Z and LinuxONE. The AI Toolkit follows a rigorous IBM Secure Engineering process that vets and scans open source AI-serving frameworks and IBM-certified containers for security vulnerabilities and validates compliance with industry regulations. Clients can also purchase IBM Elite Support for AI Toolkit for IBM Z and LinuxONE. These components are freely available in the IBM Z and LinuxONE Container Image Registry (ICR).
 
-**AI Lifecycle:** [Serve Models](../serve-model/serve-model.md)
+    - [TensorFlow Serving on GitHub](https://github.com/IBM/ibmz-accelerated-serving-for-tensorflow)
 
-Red Hat AI Inference Server is Red Hat's enterprise supported model serving platform for large language models and foundation models. It is built on vLLM and designed to run standalone or on top of Red Hat OpenShift.
+<div id="rh-inference"></div>
 
-The platform provides an OpenAI compatible API, allowing applications built for OpenAI interfaces to connect with minimal changes. It is intended for platform teams and machine learning engineers who need to run LLM inference in production using a supported runtime with a defined release lifecycle and operational tooling.
+??? note "Red Hat AI Inference Server"
 
-On LinuxONE, Red Hat AI Inference Server enables production deployment of generative AI workloads. It provides a consistent serving platform for organizations running AI applications across LinuxONE, hybrid cloud, and other OpenShift environments.
+    **AI Lifecycle:** [Serve Models](../serve-model/serve-model.md)
 
-### Key Capabilities
+    Red Hat AI Inference Server is Red Hat's enterprise supported model serving platform for large language models and foundation models. It is built on vLLM and designed to run standalone or on top of Red Hat OpenShift.
 
-- OpenAI compatible Chat Completions and Completions APIs, reducing the need to modify existing client applications
-- Enterprise support, security updates, and a defined release lifecycle from Red Hat
-- Support for a curated set of IBM Granite, Llama, Mistral, and other vLLM compatible open weight encoder models
+    The platform provides an OpenAI compatible API, allowing applications built for OpenAI interfaces to connect with minimal changes. It is intended for platform teams and machine learning engineers who need to run LLM inference in production using a supported runtime with a defined release lifecycle and operational tooling.
 
-### On LinuxONE
+    On LinuxONE, Red Hat AI Inference Server enables production deployment of generative AI workloads. It provides a consistent serving platform for organizations running AI applications across LinuxONE, hybrid cloud, and other OpenShift environments.
 
-Within the Red Hat OpenShift AI stack on LinuxONE, it serves as the runtime responsible for handling inference requests after a model has been deployed.
+    #### Key Capabilities
 
-Organizations building generative AI applications on LinuxONE may consider Red Hat AI Inference Server when they need a supported LLM serving platform.
+    - OpenAI compatible Chat Completions and Completions APIs, reducing the need to modify existing client applications
+    - Enterprise support, security updates, and a defined release lifecycle from Red Hat
+    - Support for a curated set of IBM Granite, Llama, Mistral, and other vLLM compatible open weight encoder models
 
-### Getting Started
+    #### On LinuxONE
 
-- [Red Hat AI Inference Server product page](https://www.redhat.com/en/products/ai/inference)
+    Within the Red Hat OpenShift AI stack on LinuxONE, it serves as the runtime responsible for handling inference requests after a model has been deployed.
 
-Explore other Products & Tools
+    Organizations building generative AI applications on LinuxONE may consider Red Hat AI Inference Server when they need a supported LLM serving platform.
 
-<div class="grid cards" markdown>
+    #### Getting Started
+
+    - [Red Hat AI Inference Server product page](https://www.redhat.com/en/products/ai/inference)
+
+---
+
+## Explore other Products & Tools
+
+<div class="grid cards clickable-cards neutral-border-cards" markdown>
 
 - **[Data & Analytics](data-analytics.md)**
 

@@ -1,137 +1,152 @@
+---
+title: AI Model Formats & Deep Learning Compilers - IBM LinuxONE
+description: Interoperable AI model formats and optimization tools for IBM LinuxONE, including ONNX, PMML, and the IBM Z Deep Learning Compiler (zDLC).
+---
+
 # Model Formats & Compilers
 
 Before a model can run on IBM Z, it usually needs to be in the right format. ONNX and PMML are the two main interchange formats, and the IBM Z Deep Learning Compiler converts ONNX models into artifacts optimized for the Telum on-chip accelerator.
 
-## Converting Models to ONNX Format { #onnx }
+<div id="onnx"></div>
 
-ONNX (Open Neural Network Exchange) is a standard format for exchanging machine learning and deep learning models between frameworks. You can learn more about ONNX and how it is used with the IBM Z Deep Learning Compiler through the links below.
+??? note "ONNX Model Format"
 
-Converting or exporting trained deep learning models to the ONNX format is required when using the IBM Z Deep Learning Compiler on IBM LinuxONE.
+    ONNX (Open Neural Network Exchange) is a standard format for exchanging machine learning and deep learning models between frameworks. You can learn more about ONNX and how it is used with the IBM Z Deep Learning Compiler through the links below.
 
-The export process depends on the framework you use:
+    Converting or exporting trained deep learning models to the ONNX format is required when using the IBM Z Deep Learning Compiler on IBM LinuxONE.
 
-- TensorFlow models can be converted using the open source [tensorflow-onnx](https://github.com/onnx/tensorflow-onnx) package.
-- PyTorch models can be exported directly to ONNX using [PyTorch APIs](https://pytorch.org/docs/master/onnx.html).
-- Information about exporting models from other frameworks is available on the [ONNX community page](https://onnx.ai/get-started.html).
+    The export process depends on the framework you use:
 
-### Best Practices
+    - TensorFlow models can be converted using the open source [tensorflow-onnx](https://github.com/onnx/tensorflow-onnx) package.
+    - PyTorch models can be exported directly to ONNX using [PyTorch APIs](https://pytorch.org/docs/master/onnx.html).
+    - Information about exporting models from other frameworks is available on the [ONNX community page](https://onnx.ai/get-started.html).
 
-To avoid endian compatibility issues, convert models to ONNX on the same platform where they were trained. For example, if a model was trained on x86 hardware, convert it to ONNX on that x86 environment before transferring it to IBM LinuxONE.
+    #### Best Practices
 
-When using the IBM Z Deep Learning Compiler, choose the ONNX opset version based on the supported opset levels listed in the Deep Learning Compiler documentation:
+    To avoid endian compatibility issues, convert models to ONNX on the same platform where they were trained. For example, if a model was trained on x86 hardware, convert it to ONNX on that x86 environment before transferring it to IBM LinuxONE.
 
-- [NNPA supported opset level](https://ibm.github.io/zDLC/)
-- [CPU supported opset level](https://ibm.github.io/zDLC/)
+    When using the IBM Z Deep Learning Compiler, choose the ONNX opset version based on the supported opset levels listed in the Deep Learning Compiler documentation:
 
-For LinuxONE 4 and later systems, use the highest opset level supported by the NNPA operator support documentation. This typically provides the best compatibility and acceleration support.
+    - [NNPA supported opset level](https://ibm.github.io/zDLC/)
+    - [CPU supported opset level](https://ibm.github.io/zDLC/)
 
-### Determining Which Operations Use the AI Accelerator
+    For LinuxONE 4 and later systems, use the highest opset level supported by the NNPA operator support documentation. This typically provides the best compatibility and acceleration support.
 
-When compiling a model with the IBM Z Deep Learning Compiler, you can review how model operations are mapped. This helps you understand which operations run on the AI accelerator and which run on the CPU.
+    #### Determining Which Operations Use the AI Accelerator
 
-This information can be useful when evaluating model performance and identifying optimization opportunities.
+    When compiling a model with the IBM Z Deep Learning Compiler, you can review how model operations are mapped. This helps you understand which operations run on the AI accelerator and which run on the CPU.
 
-- Guidance on displaying model operation targets (CPU or AI accelerator)
-- Runtime instrumentation can be enabled to collect performance information
-- Additional performance guidance is available in the [IBM Z Deep Learning Compiler documentation](https://ibm.github.io/zDLC/)
+    This information can be useful when evaluating model performance and identifying optimization opportunities.
 
-### Resources
+    - Guidance on displaying model operation targets (CPU or AI accelerator)
+    - Runtime instrumentation can be enabled to collect performance information
+    - Additional performance guidance is available in the [IBM Z Deep Learning Compiler documentation](https://ibm.github.io/zDLC/)
 
-- [ONNX community page](https://onnx.ai/get-started.html)
-- [TensorFlow ONNX converter](https://github.com/onnx/tensorflow-onnx)
-- [PyTorch ONNX export documentation](https://pytorch.org/docs/master/onnx.html)
-- [IBM Z Deep Learning Compiler](https://ibm.github.io/zDLC/)
+    #### Resources
 
-## Converting Models to PMML Format { #pmml }
+    - [ONNX community page](https://onnx.ai/get-started.html)
+    - [TensorFlow ONNX converter](https://github.com/onnx/tensorflow-onnx)
+    - [PyTorch ONNX export documentation](https://pytorch.org/docs/master/onnx.html)
+    - [IBM Z Deep Learning Compiler](https://ibm.github.io/zDLC/)
 
-PMML (Predictive Model Markup Language) is a standard format for exchanging and deploying traditional machine learning models. Models converted to PMML can be used with IBM Snap ML, and tree-based models can take advantage of IBM AI acceleration capabilities on IBM LinuxONE. PMML also provides a portable way to move models between training and deployment environments.
+<div id="pmml"></div>
 
-In LinuxONE environments, PMML is commonly used to deploy models trained with popular machine learning frameworks while maintaining portability and interoperability across platforms.
+??? note "PMML Model Format"
 
-Generally, the best approach to converting models to PMML is to use [sklearn2pmml](https://github.com/jpmml/sklearn2pmml). This allows you to create a PMMLPipeline object that can contain scikit-learn, XGBoost, or LightGBM models as part of a deployment pipeline.
+    PMML (Predictive Model Markup Language) is a standard format for exchanging and deploying traditional machine learning models. Models converted to PMML can be used with IBM Snap ML, and tree-based models can take advantage of IBM AI acceleration capabilities on IBM LinuxONE. PMML also provides a portable way to move models between training and deployment environments.
 
-### Samples
+    In LinuxONE environments, PMML is commonly used to deploy models trained with popular machine learning frameworks while maintaining portability and interoperability across platforms.
 
-For an example of converting a scikit-learn model to PMML, see the [IBM Snap ML examples](https://github.com/IBM/snapml-examples/blob/main/examples/inference/random_forest/example_credit_card_fraud.ipynb). One such example can be found [here](https://github.com/IBM/snapml-examples/blob/main/examples/inference/random_forest/example_credit_card_fraud.ipynb).
+    Generally, the best approach to converting models to PMML is to use [sklearn2pmml](https://github.com/jpmml/sklearn2pmml). This allows you to create a PMMLPipeline object that can contain scikit-learn, XGBoost, or LightGBM models as part of a deployment pipeline.
 
-Additionally, here is a brief code snippet showing the process:
+    #### Samples
 
-        # Create a scikit-learn Random Forest Classifier model
-        model = RandomForestClassifier(n_estimators = 200, max_depth=6, n_jobs=4, random_state=42)
+    For an example of converting a scikit-learn model to PMML, see the [IBM Snap ML examples](https://github.com/IBM/snapml-examples/blob/main/examples/inference/random_forest/example_credit_card_fraud.ipynb). One such example can be found [here](https://github.com/IBM/snapml-examples/blob/main/examples/inference/random_forest/example_credit_card_fraud.ipynb).
 
-        # Train a PMML pipeline that uses the scikit-learn model defined above
-        pipeline = PMMLPipeline([("model", model)]).fit(X_train, y_train)
+    Additionally, here is a brief code snippet showing the process:
 
-        # Save the trained PMML pipeline to a file, e.g., "model.pmml"
-        sklearn2pmml(pipeline, "model.pmml", with_repr=True)
+    ```python
+    # Create a scikit-learn Random Forest Classifier model
+    model = RandomForestClassifier(n_estimators = 200, max_depth=6, n_jobs=4, random_state=42)
 
-Copyright © 2020 IBM Developer
+    # Train a PMML pipeline that uses the scikit-learn model defined above
+    pipeline = PMMLPipeline([("model", model)]).fit(X_train, y_train)
 
-## Deep Learning Compiler for IBM LinuxONE { #zdlc }
+    # Save the trained PMML pipeline to a file, e.g., "model.pmml"
+    sklearn2pmml(pipeline, "model.pmml", with_repr=True)
+    ```
 
-**AI Lifecycle:** [Deploy Model](../deploy-models/deploy-models.md)
+    Copyright © 2020 IBM Developer
 
-The Deep Learning Compiler for IBM LinuxONE is an enterprise-grade compilation framework built on open-source [ONNX-MLIR](https://github.com/onnx/onnx-mlir) (Multi-Level Intermediate Representation) technology. It converts open-format deep learning models (such as ONNX outputs from PyTorch or TensorFlow) into optimized C/C++ shared libraries specifically tuned for the IBM LinuxONE architecture.
+<div id="zdlc"></div>
 
-Rather than interpreting model graphs at runtime, DLC compiles deep learning models into native binary representations. It applies low-level hardware optimizations, graph fusions, and quantization techniques while offloading mathematical execution directly to specialized on-chip accelerators—such as the IBM Telum Integrated Accelerator for AI (NNPA)—both in Linux and z/OS environments.
+??? note "IBM Z Deep Learning Compiler (zDLC)"
 
-This gives business benefits of Ultra-Low Latency In-Transaction AI and Seamless Hardware Acceleration to customers.
+    **AI Lifecycle:** [Deploy Models](../deploy-models/deploy-models.md)
 
-### Deploying ONNX Deep Learning Models on IBM LinuxONE Systems
+    The Deep Learning Compiler for IBM LinuxONE is an enterprise-grade compilation framework built on open-source [ONNX-MLIR](https://github.com/onnx/onnx-mlir) (Multi-Level Intermediate Representation) technology. It converts open-format deep learning models (such as ONNX outputs from PyTorch or TensorFlow) into optimized C/C++ shared libraries specifically tuned for the IBM LinuxONE architecture.
 
-ONNX is the Open Neural Network eXchange. You can read more about it [here](https://onnx.ai).
+    Rather than interpreting model graphs at runtime, DLC compiles deep learning models into native binary representations. It applies low-level hardware optimizations, graph fusions, and quantization techniques while offloading mathematical execution directly to specialized on-chip accelerators—such as the IBM Telum Integrated Accelerator for AI (NNPA)—both in Linux and z/OS environments.
 
-ONNX establishes a streamlined path to take a project from playground to production.
+    This gives business benefits of Ultra-Low Latency In-Transaction AI and Seamless Hardware Acceleration to customers.
 
-With ONNX, you can start a data science project using the frameworks and libraries of your choosing, including popular frameworks such as PyTorch and TensorFlow. The model can be developed and trained leveraging these frameworks on the training platform of your choice. Once the model is trained and ready to begin the deployment journey, you would export or convert it to the ONNX format.
+    #### Deploying ONNX Deep Learning Models on IBM LinuxONE Systems
 
-Tools such as Netron allow inspection and exploration of an ONNX model. When it comes to running the model, there are various back-ends that can be used to test and serve ONNX models. This includes model compilers such as the IBM Z Deep Learning Compiler (zDLC), which is based on ONNX-MLIR.
+    ONNX is the Open Neural Network eXchange. You can read more about it [here](https://onnx.ai).
 
-The [ONNX-MLIR project](https://github.com/onnx/onnx-mlir) provides compiler technology to transform a valid Open Neural Network Exchange (ONNX) graph into code that implements the graph with minimum runtime support. It implements the ONNX standard and is based on the underlying LLVM/MLIR compiler technology.
+    ONNX establishes a streamlined path to take a project from playground to production.
 
-The result of this compiler is a lightweight shared object library that has no dependencies on the framework or libraries that the model was developed and trained in. It can be used for inference from C++, Java, or Python programs.
+    With ONNX, you can start a data science project using the frameworks and libraries of your choosing, including popular frameworks such as PyTorch and TensorFlow. The model can be developed and trained leveraging these frameworks on the training platform of your choice. Once the model is trained and ready to begin the deployment journey, you would export or convert it to the ONNX format.
 
-### IBM Telum Integrated Accelerator for AI
+    Tools such as Netron allow inspection and exploration of an ONNX model. When it comes to running the model, there are various back-ends that can be used to test and serve ONNX models. This includes model compilers such as the IBM Z Deep Learning Compiler (zDLC), which is based on ONNX-MLIR.
 
-IBM Research enhanced the IBM Deep Learning Compiler to target the IBM Integrated Accelerator for AI for a variety of ONNX primitives. This support has been contributed to ONNX-MLIR, which is the foundation for the IBM Deep Learning Compiler. ONNX-MLIR has been updated to support IBM z17's new Telum II processor.
+    The [ONNX-MLIR project](https://github.com/onnx/onnx-mlir) provides compiler technology to transform a valid Open Neural Network Exchange (ONNX) graph into code that implements the graph with minimum runtime support. It implements the ONNX standard and is based on the underlying LLVM/MLIR compiler technology.
 
-The IBM Deep Learning Compiler compiles ONNX models into optimized s390x binaries that automatically offload eligible operations to the Telum on-chip AI accelerator via the zDNN library — no manual mapping required. It is based on the open-source ONNX-MLIR project with IBM Research enhancements contributed upstream.
+    The result of this compiler is a lightweight shared object library that has no dependencies on the framework or libraries that the model was developed and trained in. It can be used for inference from C++, Java, or Python programs.
 
-DLC is available as part of the AI Toolkit for IBM Z and LinuxONE, distributed through the [IBM Z and LinuxONE Container Registry](https://ibm.github.io/ibm-z-oss-hub/containers/zdlc.html).
+    #### IBM Telum Integrated Accelerator for AI
 
-### Key Capabilities
+    IBM Research enhanced the IBM Deep Learning Compiler to target the IBM Integrated Accelerator for AI for a variety of ONNX primitives. This support has been contributed to ONNX-MLIR, which is the foundation for the IBM Deep Learning Compiler. ONNX-MLIR has been updated to support IBM z17's new Telum II processor.
 
-- Produces a lightweight `.so` shared library with no framework dependencies at runtime
-- Supports encoder LLMs and small decoder LLMs (up to 2B parameters) on IBM LinuxONE 5
-- INT8 quantization, Layer Normalization, and GeLU support on Telum II (IBM LinuxONE 5)
-- Embeddable in applications or serveable via Triton Inference Server
-- C++, Java, and Python runtime APIs
+    The IBM Deep Learning Compiler compiles ONNX models into optimized s390x binaries that automatically offload eligible operations to the Telum on-chip AI accelerator via the zDNN library — no manual mapping required. It is based on the open-source ONNX-MLIR project with IBM Research enhancements contributed upstream.
 
-### Getting Started with the IBM Deep Learning Compiler
+    DLC is available as part of the AI Toolkit for IBM Z and LinuxONE, distributed through the [IBM Z and LinuxONE Container Registry](https://ibm.github.io/ibm-z-oss-hub/containers/zdlc.html).
 
-IBM LinuxONE users can use IBM Deep Learning Compiler through the Linux Container version.
+    #### Key Capabilities
 
-- Available through the [IBM Z and LinuxONE Container Registry (ICR)](https://ibm.github.io/ibm-z-oss-hub/containers/zdlc.html) listed under zDLC
-- Command-line model compiler that produces a `.so` library with optional Java and Python wrappers
-- Extensive details available in the [IBM DLC official product page](https://ibm.github.io/zDLC/)
+    - Produces a lightweight `.so` shared library with no framework dependencies at runtime
+    - Supports encoder LLMs and small decoder LLMs (up to 2B parameters) on IBM LinuxONE 5
+    - INT8 quantization, Layer Normalization, and GeLU support on Telum II (IBM LinuxONE 5)
+    - Embeddable in applications or serveable via Triton Inference Server
+    - C++, Java, and Python runtime APIs
 
-These model libraries can be leveraged either directly or through Triton Inference Server, which is part of the AI Toolkit for IBM Z and LinuxONE.
+    #### Getting Started with the IBM Deep Learning Compiler
 
-- [Leveraging DLC with Triton Inference Server on LoZ](https://github.com/IBM/onnxmlir-triton-backend)
-- [Documentation and samples, including C++, Java, and Python clients](https://github.com/IBM/zDLC)
+    IBM LinuxONE users can use IBM Deep Learning Compiler through the Linux Container version.
 
-### Read Our Blogs on ONNX for More Information
+    - Available through the [IBM Z and LinuxONE Container Registry (ICR)](https://ibm.github.io/ibm-z-oss-hub/containers/zdlc.html) listed under zDLC
+    - Command-line model compiler that produces a `.so` library with optional Java and Python wrappers
+    - Extensive details available in the [IBM DLC official product page](https://ibm.github.io/zDLC/)
 
-- [IBM Z and the Open Neural Network Exchange](https://www.ibm.com/think/topics/infrastructure)
-- [Leveraging ONNX models on IBM Z and LinuxONE](https://community.ibm.com/community/user/blogs/andrew-sica/2021/10/29/leveraging-onnx-models-on-ibm-z-and-linuxone)
-- [Announcing ONNX-MLIR/IBM Deep Learning Compiler for Linux on Z and LinuxONE](https://community.ibm.com/community/user/blogs/charles-volzka/2022/05/26/ibm-z-deep-learning-compiler-onnx-mlir)
-- [Announcing ONNX-MLIR/IBM Z Deep Learning Compiler Telum II support](https://community.ibm.com/community/user/blogs/sunny-anand/2025/06/10/ibm-z-deep-learning-compiler-500)
+    These model libraries can be leveraged either directly or through Triton Inference Server, which is part of the AI Toolkit for IBM Z and LinuxONE.
 
-See the [zDLC official documentation](https://ibm.github.io/zDLC/) for comprehensive details.
+    - [Leveraging DLC with Triton Inference Server on LoZ](https://github.com/IBM/onnxmlir-triton-backend)
+    - [Documentation and samples, including C++, Java, and Python clients](https://github.com/IBM/zDLC)
 
-Explore other Products & Tools
+    #### Read Our Blogs on ONNX for More Information
 
-<div class="grid cards" markdown>
+    - [IBM Z and the Open Neural Network Exchange](https://www.ibm.com/think/topics/infrastructure)
+    - [Leveraging ONNX models on IBM Z and LinuxONE](https://community.ibm.com/community/user/blogs/andrew-sica/2021/10/29/leveraging-onnx-models-on-ibm-z-and-linuxone)
+    - [Announcing ONNX-MLIR/IBM Deep Learning Compiler for Linux on Z and LinuxONE](https://community.ibm.com/community/user/blogs/charles-volzka/2022/05/26/ibm-z-deep-learning-compiler-onnx-mlir)
+    - [Announcing ONNX-MLIR/IBM Z Deep Learning Compiler Telum II support](https://community.ibm.com/community/user/blogs/sunny-anand/2025/06/10/ibm-z-deep-learning-compiler-500)
+
+    See the [zDLC official documentation](https://ibm.github.io/zDLC/) for comprehensive details.
+
+---
+
+## Explore other Products & Tools
+
+<div class="grid cards clickable-cards neutral-border-cards" markdown>
 
 - **[Data & Analytics](data-analytics.md)**
 
