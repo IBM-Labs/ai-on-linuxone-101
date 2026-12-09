@@ -1,78 +1,47 @@
-<!-- This should be the location of the title of the repository, normally the short name -->
-# repo-template
+# AI on LinuxONE 101
 
-<!-- Build Status, is a great thing to have at the top of your repository, it shows that you take your CI/CD as first class citizens -->
-<!-- [![Build Status](https://travis-ci.org/jjasghar/ibm-cloud-cli.svg?branch=master)](https://travis-ci.org/jjasghar/ibm-cloud-cli) -->
+Source for the **AI on LinuxONE 101** site, built with [MkDocs](https://www.mkdocs.org/) and [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/). Its design matches [AI on IBM Z 101](https://ibm.github.io/ai-on-z-101/).
 
-<!-- Not always needed, but a scope helps the user understand in a short sentance like below, why this repo exists -->
-## Scope
+Live site: <https://ibm-labs.github.io/ai-on-linuxone-101/>
 
-The purpose of this project is to provide a template for new open source repositories.
+## Where things are
 
-<!-- A more detailed Usage or detailed explaination of the repository here -->
-## Usage
+| Path | What it is |
+|---|---|
+| `docs/**/*.md` | Page content, one Markdown file per page |
+| `mkdocs.yml` | Site settings and the top menu (`nav:`) |
+| `docs/stylesheets/ibm-theme.css` | IBM Carbon look, shared with AI on IBM Z 101 |
+| `overrides/partials/tabs.html` | Dropdown menus in the top bar |
+| `docs/javascripts/open-accordion.js` | Opens a product's accordion when a link points to it |
+| `.github/workflows/deploy.yml` | Builds and publishes the site on every push to `main` |
 
-This repository contains some example best practices for open source repositories:
+## Editing content
 
-* [LICENSE](LICENSE)
-* [README.md](README.md)
-* [CONTRIBUTING.md](CONTRIBUTING.md)
-* [MAINTAINERS.md](MAINTAINERS.md)
-* [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
-<!-- A Changelog allows you to track major changes and things that happen, https://github.com/github-changelog-generator/github-changelog-generator can help automate the process -->
-* [CHANGELOG.md](CHANGELOG.md)
+- **Edit a page:** change its `.md` file under `docs/`.
+- **Add a page:** create the `.md` file, then add it to `nav:` in `mkdocs.yml`. A page that isn't in `nav:` gets built but doesn't appear in the menu.
+- **Link to another page:** use a relative path to the `.md` file, for example `[AI Platforms](../products-tools/ai-platforms.md#rhoai)`. Never link to `.html`.
+- **Keep anchors stable:** product sections carry ids such as `<div id="rhoai"></div>`. Other pages link to these ids, so don't rename them.
+- **Indentation:** anything nested under a list item or a `??? note` block is indented 4 spaces.
+- **Images:** put an image next to the page that uses it and link to it with a relative path.
+- **Don't edit `mkdocs.yml` below `## DO NOT CHANGE BELOW THIS LINE`** without a reason. It is kept identical to AI on IBM Z 101.
 
-> These are optional
+## Previewing locally
 
-<!-- The following are OPTIONAL, but strongly suggested to have in your repository. -->
-* [dco.yml](.github/dco.yml) - This enables DCO bot for you, please take a look https://github.com/probot/dco for more details.
-* [travis.yml](.travis.yml) - This is a example `.travis.yml`, please take a look https://docs.travis-ci.com/user/tutorial/ for more details.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install mkdocs==1.6.1 mkdocs-material==9.7.7 pymdown-extensions==12.2
+mkdocs serve
+```
 
-These may be copied into a new or existing project to make it easier for developers not on a project team to collaborate.
+Then open <http://127.0.0.1:8000/ai-on-linuxone-101/>.
 
-<!-- A notes section is useful for anything that isn't covered in the Usage or Scope. Like what we have below. -->
-## Notes
+## Publishing
 
-**NOTE: While this boilerplate project uses the Apache 2.0 license, when
-establishing a new repo using this template, please use the
-license that was approved for your project.**
+Open a pull request into `main`. When it's merged, GitHub Actions builds the site and publishes it to GitHub Pages. Never commit `site/`: it's build output, and it's in `.gitignore`.
 
-**NOTE: This repository has been configured with the [DCO bot](https://github.com/probot/dco).
-When you set up a new repository that uses the Apache license, you should
-use the DCO to manage contributions. The DCO bot will help enforce that.
-Please contact one of the IBM GH Org stewards.**
-
-<!-- Questions can be useful but optional, this gives you a place to say, "This is how to contact this project maintainers or create PRs -->
-If you have any questions or issues you can create a new [issue here][issues].
-
-Pull requests are very welcome! Make sure your patches are well tested.
-Ideally create a topic branch for every separate change you make. For
-example:
-
-1. Fork the repo
-2. Create your feature branch (`git checkout -b my-new-feature`)
-3. Commit your changes (`git commit -am 'Added some feature'`)
-4. Push to the branch (`git push origin my-new-feature`)
-5. Create new Pull Request
+This repo uses the [DCO](https://developercertificate.org/), so sign off every commit with `git commit -s`.
 
 ## License
 
-All source files must include a Copyright and License header. The SPDX license header is 
-preferred because it can be easily scanned.
-
-If you would like to see the detailed LICENSE click [here](LICENSE).
-
-```text
-#
-# Copyright IBM Corp. {Year project was created} - {Current Year}
-# SPDX-License-Identifier: Apache-2.0
-#
-```
-## Authors
-
-Optionally, you may include a list of authors, though this is redundant with the built-in
-GitHub list of contributors.
-
-- Author: New OpenSource IBMer <new-opensource-ibmer@ibm.com>
-
-[issues]: https://github.com/IBM/repo-template/issues/new
+[Apache 2.0](LICENSE)
