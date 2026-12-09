@@ -1,0 +1,108 @@
+# Project information
+site_name: AI on LinuxONE 101
+site_url: https://ibm-labs.github.io/ai-on-linuxone-101/
+site_author: IBM Developer
+site_description: Implement AI for business where your enterprise data and transactions reside, enabling real-time intelligence, minimizing latency, and maintaining data colocation on the world's most secure and resilient enterprise Linux server.
+
+# Repository
+repo_name: ai-on-linuxone-101
+repo_url: https://github.com/IBM-Labs/ai-on-linuxone-101
+edit_uri: edit/main/docs
+
+# Navigation (mirrors the top menu of the HTML draft, ai-on-linuxone/nav.js)
+nav:
+  - Home: README.md
+  - Use Cases:
+      - Overview: use-cases/overview.md
+      - Solution Blueprints — Coming Soon: use-cases/use-cases.md
+      - Additional Solution Blueprints: use-cases/ai-solution-template.md
+  - AI Lifecycle:
+      - Overview: prepare-data/lifecycle-overview.md
+      - Prepare Data: prepare-data/prepare-data.md
+      - Build & Train Models: build-model/build-model.md
+      - Deploy Models: deploy-models/deploy-models.md
+      - Serve Models: serve-model/serve-model.md
+      - AI Governance: ai-governance/ai-governance.md
+  - Products & Tools:
+      - Overview: products-tools/overview.md
+      - Data & Analytics: products-tools/data-analytics.md
+      - AI Frameworks & Dev Tools: products-tools/ai-frameworks.md
+      - Model Formats & Compilers: products-tools/model-formats.md
+      - Inference & Serving: products-tools/inference-serving.md
+      - AI Platforms: products-tools/ai-platforms.md
+      - Hardware: products-tools/hardware-solutions.md
+      - Turnkey and Embedded AI ISV Solutions: products-tools/turnkey-solutions.md
+  - Resources & Contacts: getting-help/terminology.md
+  - Feedback: feedback.md
+
+## DO NOT CHANGE BELOW THIS LINE
+
+# Copyright
+copyright: Copyright &copy; 2026 IBM Developer
+
+# Theme
+theme:
+  name: material
+  custom_dir: overrides
+  font:
+    text: IBM Plex Sans
+    code: IBM Plex Mono
+  icon:
+    logo: material/library
+  features:
+    - navigation.tabs
+    - navigation.instant
+  palette:
+    scheme: default
+    primary: blue
+    accent: blue
+
+# Custom styling (IBM Carbon look from the HTML source site)
+extra_css:
+  - stylesheets/ibm-theme.css
+
+extra_javascript:
+  - javascripts/open-accordion.js
+
+# Plugins
+plugins:
+  - search
+
+# Extensions
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - meta
+  - toc:
+      permalink: true
+      toc_depth: 2
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.critic
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.snippets:
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde

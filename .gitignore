@@ -1,0 +1,10 @@
+
+.DS_Store
+.vscode/configurationCache.log
+.vscode/dryrun.log
+.vscode/settings.json
+.vscode/targets.log
+site/
+.venv/
+__pycache__/
+*.pyc
