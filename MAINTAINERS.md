@@ -1,7 +1,5 @@
 # MAINTAINERS
 
-Mo McElaney - mmcelaney@us.ibm.com
+Renee Lin - renee.lin@ibm.com
 
-JJ Asghar - jja@ibm.com
-
-Brad Topol - btopol@us.ibm.com
+Yash Barot - yash.barot@ibm.com
