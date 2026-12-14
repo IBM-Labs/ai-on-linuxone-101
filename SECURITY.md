@@ -1,17 +1,22 @@
 # Security Policy
 
-## Supported Versions
+## Overview
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+> [!IMPORTANT]
+> **This repository is not maintained**.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+It is provided "as-is", without warranties or guarantees. Use it at your own risk. IBM does not monitor or remediate security issues in this repository.
 
-## Reporting a Vulnerability
+## Reporting
 
-To report a security issue, please email $VMTalias with a description of the issue, the steps you took to create the issue, affected versions, and if known, mitigations for the issue. Our vulnerability management team will acknowledge receiving your email within 3 working days. This project follows a 90 day disclosure timeline.
+Do not submit vulnerability reports for this repository. Issues, pull requests, or security reports will neither be triaged nor addressed.
+
+## Risk Notice
+
+This repository may contain vulnerabilities and may depend on outdated third-party components.
+
+Consumers should perform their own risk assessment and testing, including dependency scanning and SBOM generation (SPDX/CycloneDX).
+
+## License & Warranty
+
+This repository license governs permissible use. There is no support, no patches, and no coordinated disclosure process for this repo.
