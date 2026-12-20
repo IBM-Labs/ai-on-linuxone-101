@@ -1,11 +1,11 @@
 ---
-title: AI Hardware Accelerators - IBM Telum II & Spyre on LinuxONE
+title: Hardware
 description: On-chip AI acceleration with IBM Telum II and generative AI with the IBM Spyre Accelerator on IBM LinuxONE 5.
 ---
 
 # Hardware Accelerators
 
-Telum II and Spyre are the two AI accelerators available with IBM LinuxONE 5. Telum II has an on-chip AI accelerator designed for real-time inference on traditional ML and deep learning models. IBM Spyre Accelerator is a separate card-based accelerator built for generative AI and large model workloads.
+Telum II and Spyre are the two AI accelerators available with IBM LinuxONE 5. Telum II has an on-chip AI accelerator designed for real-time inference on classical ML and deep learning models. IBM Spyre Accelerator is a separate card-based accelerator built for generative AI and large model workloads.
 
 <div id="telum"></div>
 
@@ -78,8 +78,6 @@ Telum II and Spyre are the two AI accelerators available with IBM LinuxONE 5. Te
         | Transform (Tensor) | — | ✓ |
         | Reduce | — | ✓ |
 
-    The supported operations remain identical because the Integrated Accelerator for AI is the same Telum architecture available across IBM Z and LinuxONE systems.
-
     #### Using the Integrated Accelerator for AI
 
     Depending on your model type, there are a few essential approaches to leveraging the Integrated Accelerator for AI. These capabilities are available through IBM offerings and open-source software on LinuxONE.
@@ -92,7 +90,7 @@ Telum II and Spyre are the two AI accelerators available with IBM LinuxONE 5. Te
 
     These solutions can transparently leverage Integrated Accelerator capabilities available on LinuxONE.
 
-    **For Traditional Machine Learning Models** (scikit-learn, XGBoost, LightGBM):
+    **For Classical Machine Learning Models** (scikit-learn, XGBoost, LightGBM):
 
     - [IBM Z Accelerated SnapML](ai-frameworks.md#snapml) – optimized training and inference with accelerator support for machine learning workloads.
 
@@ -105,7 +103,7 @@ Telum II and Spyre are the two AI accelerators available with IBM LinuxONE 5. Te
     Organizations commonly use the Integrated Accelerator for AI alongside:
 
     - [Red Hat OpenShift AI](ai-platforms.md#rhoai)
-    - [Red Hat AI Inference Server](inference-serving.md#rh-inference)
+    - [Red Hat AI Inference](inference-serving.md#rh-inference)
     - [watsonx.ai](ai-platforms.md#watsonx-ai)
     - [IBM Spyre Accelerator](#spyre)
     - [Triton Inference Server](inference-serving.md#triton)
@@ -170,7 +168,7 @@ Telum II and Spyre are the two AI accelerators available with IBM LinuxONE 5. Te
 
     - [IBM watsonx.ai](ai-platforms.md#watsonx-ai)
     - [Red Hat OpenShift AI](ai-platforms.md#rhoai)
-    - [Red Hat AI Inference Server](inference-serving.md#rh-inference)
+    - [Red Hat AI Inference](inference-serving.md#rh-inference)
 
     #### When to Consider Spyre
 
@@ -179,12 +177,12 @@ Telum II and Spyre are the two AI accelerators available with IBM LinuxONE 5. Te
     - You need to deploy and serve foundation models on LinuxONE
     - Your AI strategy includes generative AI or large language models
     - You want to scale inference workloads while keeping applications and data on platform
-    - You are building AI services using OpenShift AI, Red Hat AI Inference Server, vLLM, or Triton
+    - You are building AI services using OpenShift AI, Red Hat AI Inference, vLLM, or Triton
 
     #### Getting Started
 
     - [IBM Spyre Accelerator content solution hub](https://www.ibm.com/support/z-content-solutions/spyre-accelerator-z-and-linuxone/)
-    - [Red Hat AI Inference Server (Spyre serving runtime)](inference-serving.md#rh-inference)
+    - [Red Hat AI Inference (Spyre serving runtime)](inference-serving.md#rh-inference)
 
 ---
 
@@ -213,11 +211,11 @@ Telum II and Spyre are the two AI accelerators available with IBM LinuxONE 5. Te
 
     - IBM Z Accelerated for Triton Inference Server
     - IBM Z Accelerated Serving for TensorFlow
-    - Red Hat AI Inference Server on IBM LinuxONE
+    - Red Hat AI Inference on IBM LinuxONE
 
 - **[AI Platforms](ai-platforms.md)**
 
-    - AI Optimizer for IBM LinuxONE
+    - AI Optimizer for LinuxONE
     - Red Hat OpenShift AI
     - watsonx.ai
     - watsonx.governance

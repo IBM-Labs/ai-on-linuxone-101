@@ -1,5 +1,5 @@
 ---
-title: Solution Blueprints - AI on LinuxONE
+title: Solution Blueprints — Coming Soon
 description: End-to-end AI solution blueprints for IBM LinuxONE are coming soon.
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: Resources, Communities & Contacts - AI on LinuxONE
+title: Resources & Contacts
 description: Official documentation, community links, Redbooks, and contact information for AI on IBM LinuxONE.
 ---
 

@@ -1,11 +1,11 @@
 ---
-title: AI Inference & Model Serving Runtimes - IBM LinuxONE
-description: AI serving runtimes for IBM LinuxONE, including Triton Inference Server, TensorFlow Serving, and Red Hat AI Inference Server.
+title: Inference & Serving
+description: AI serving runtimes for IBM LinuxONE, including Triton Inference Server, TensorFlow Serving, and Red Hat AI Inference.
 ---
 
 # Inference & Serving
 
-Once a model is deployed, these are the runtimes that handle inference requests. IBM Z Accelerated for Triton Inference Server and IBM Z Accelerated Serving for TensorFlow target deep learning workloads on Telum, while Red Hat AI Inference Server is built for LLMs on Spyre.
+Once a model is deployed, these are the runtimes that handle inference requests. IBM Z Accelerated for Triton Inference Server and IBM Z Accelerated Serving for TensorFlow target deep learning workloads on Telum, while Red Hat AI Inference is built for LLMs on Spyre.
 
 <div id="triton"></div>
 
@@ -29,7 +29,7 @@ Once a model is deployed, these are the runtimes that handle inference requests.
 
     Triton Inference Server is quite flexible and supports a wide variety of model types. It also has the ability to create custom model backends, which make it extremely flexible for a variety of scenarios. In our testing, we have focused on three primary paths which allow us to deploy models that can leverage the Integrated Accelerator for AI when deployed on Telum I and Telum II processors:
 
-    - Traditional ML models in PMML, ONNX, or JSON format, run using an IBM Snap ML C++ runtime
+    - Classical ML models in PMML, ONNX, or JSON format, run using an IBM Snap ML C++ runtime
     - Deep learning models in ONNX format compiled with the IBM Z Deep Learning Compiler (zDLC)
     - PyTorch backend with Telum II support — enables real-world multi-model AI use cases on Telum II
 
@@ -60,15 +60,15 @@ Once a model is deployed, these are the runtimes that handle inference requests.
 
 <div id="rh-inference"></div>
 
-??? note "Red Hat AI Inference Server"
+??? note "Red Hat AI Inference"
 
     **AI Lifecycle:** [Serve Models](../serve-model/serve-model.md)
 
-    Red Hat AI Inference Server is Red Hat's enterprise supported model serving platform for large language models and foundation models. It is built on vLLM and designed to run standalone or on top of Red Hat OpenShift.
+    Red Hat AI Inference is Red Hat's enterprise supported model serving platform for large language models and foundation models. It is built on vLLM and designed to run standalone or on top of Red Hat OpenShift.
 
     The platform provides an OpenAI compatible API, allowing applications built for OpenAI interfaces to connect with minimal changes. It is intended for platform teams and machine learning engineers who need to run LLM inference in production using a supported runtime with a defined release lifecycle and operational tooling.
 
-    On LinuxONE, Red Hat AI Inference Server enables production deployment of generative AI workloads. It provides a consistent serving platform for organizations running AI applications across LinuxONE, hybrid cloud, and other OpenShift environments.
+    On LinuxONE, Red Hat AI Inference enables production deployment of generative AI workloads. It provides a consistent serving platform for organizations running AI applications across LinuxONE, hybrid cloud, and other OpenShift environments.
 
     #### Key Capabilities
 
@@ -80,11 +80,11 @@ Once a model is deployed, these are the runtimes that handle inference requests.
 
     Within the Red Hat OpenShift AI stack on LinuxONE, it serves as the runtime responsible for handling inference requests after a model has been deployed.
 
-    Organizations building generative AI applications on LinuxONE may consider Red Hat AI Inference Server when they need a supported LLM serving platform.
+    Organizations building generative AI applications on LinuxONE may consider Red Hat AI Inference when they need a supported LLM serving platform.
 
     #### Getting Started
 
-    - [Red Hat AI Inference Server product page](https://www.redhat.com/en/products/ai/inference)
+    - [Red Hat AI Inference product page](https://www.redhat.com/en/products/ai/inference)
 
 ---
 
@@ -111,7 +111,7 @@ Once a model is deployed, these are the runtimes that handle inference requests.
 
 - **[AI Platforms](ai-platforms.md)**
 
-    - AI Optimizer for IBM LinuxONE
+    - AI Optimizer for LinuxONE
     - Red Hat OpenShift AI
     - watsonx.ai
     - watsonx.governance

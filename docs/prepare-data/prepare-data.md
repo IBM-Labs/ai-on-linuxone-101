@@ -15,7 +15,7 @@ Before a model can be trained, data must be cleaned, transformed, and structured
 
 - **Access & Connect**
 
-    Connect to enterprise data sources co-located on IBM LinuxONE — Oracle, Db2 LUW, PostgreSQL, MongoDB, or other local enterprise data sources.
+    Connect to enterprise data sources co-located on IBM LinuxONE.
 
 - **Cleanse & Validate**
 
@@ -41,13 +41,13 @@ Your starting point depends on where your data resides, how much preparation is 
 
 ??? note "Preparing Historical Data for Model Training · PMML · ONNX<br><span class='accordion-sub'>Your data science team already uses cloud, data lake, or x86-based tooling to prepare historical training data, and you plan to deploy the trained model on IBM LinuxONE.</span>"
 
-    **→ Use your existing data preparation frameworks.** There is no need to change your current workflow. Export the trained model in a portable format — such as [PMML](../products-tools/model-formats.md#pmml) (standard for traditional ML pipelines) or [ONNX](../products-tools/model-formats.md#onnx) (for deep learning models) — and deploy it on IBM LinuxONE.
+    **→ Use your existing data preparation frameworks.** There is no need to change your current workflow. Export the trained model in a portable format — such as [PMML](../products-tools/model-formats.md#pmml) (standard for classical ML pipelines) or [ONNX](../products-tools/model-formats.md#onnx) (for deep learning models) — and deploy it on IBM LinuxONE.
 
     *Common approach:* Prepare historical data and train the model externally using your established frameworks, then export it in a portable format and deploy it on IBM LinuxONE for low-latency inference co-located with your enterprise data, business applications, and high-volume transactions.
 
     *Note: Preparing data and building models off-platform is a practical approach. IBM LinuxONE is designed to deliver the greatest AI value when models are deployed and served on-platform, where they co-locate with enterprise data, business applications, and high-volume transactions.*
 
-??? note "Starting a POC or Demo · IBM Synthetic Data Sets<br><span class='accordion-sub'>You don't have access to production data yet, or you want to move quickly without data privacy concerns. IBM Synthetic Data Sets are currently available for three use cases: banking, Anti-Money Laundering (AML), and insurance.</span>"
+??? note "Starting a POC or Demo · IBM Synthetic Data Sets<br><span class='accordion-sub'>You don't have access to production data yet, or you want to move quickly without data privacy concerns.</span>"
 
     **→ Start with [IBM Synthetic Data Sets](../products-tools/data-analytics.md#synthetic-data-sets).** Pre-built, realistic datasets help you build, test, and validate models without waiting for production data access.
 
@@ -61,13 +61,11 @@ Your starting point depends on where your data resides, how much preparation is 
 
 ??? note "Python-Based Data Preparation on IBM LinuxONE · IBM Z Accelerated for TensorFlow · IBM Z Accelerated for PyTorch<br><span class='accordion-sub'>Your team uses standard Python data science libraries and wants to run preparation scripts directly on IBM LinuxONE alongside your enterprise workloads.</span>"
 
-    [IBM Z Accelerated for TensorFlow](../products-tools/ai-frameworks.md#tensorflow) · [IBM Z Accelerated for PyTorch](../products-tools/ai-frameworks.md#pytorch)
-
-    **→ Use standard Python tooling on IBM LinuxONE.** IBM LinuxONE runs a full Linux environment, so pandas, NumPy, scikit-learn, and other standard Python libraries work natively without any special toolkit. IBM's accelerated frameworks for TensorFlow and PyTorch are available as container images via the [AI Toolkit for IBM LinuxONE](../products-tools/ai-frameworks.md#ai-toolkit) and extend seamlessly from data preparation into model training.
+    **→ Use standard Python tooling on IBM LinuxONE.** IBM LinuxONE runs a full Linux environment, so pandas, NumPy, scikit-learn, and other standard Python libraries work natively without any special toolkit. IBM's accelerated frameworks for [TensorFlow](../products-tools/ai-frameworks.md#tensorflow) and [PyTorch](../products-tools/ai-frameworks.md#pytorch) are available as container images via the [AI Toolkit for IBM LinuxONE](../products-tools/ai-frameworks.md#ai-toolkit) and extend seamlessly from data preparation into model training.
 
     *Common approach:* Use pandas and scikit-learn pipelines to cleanse, transform, and engineer features from enterprise data sources on-platform, then pass the prepared data directly into IBM Z Accelerated for TensorFlow or PyTorch for training — all within the same Linux environment on IBM LinuxONE.
 
-??? note "Unified MLOps Platform · Red Hat OpenShift AI<br><span class='accordion-sub'>Multiple teams need shared workspaces and automated pipelines for data preparation on IBM LinuxONE.</span>"
+??? note "Collaborative Data Preparation on IBM LinuxONE · Red Hat OpenShift AI<br><span class='accordion-sub'>Multiple teams need shared workspaces and automated pipelines for data preparation on IBM LinuxONE.</span>"
 
     **→ Use [Red Hat OpenShift AI](../products-tools/ai-platforms.md#rhoai).** Red Hat OpenShift AI provides data preparation capabilities on IBM LinuxONE through Jupyter notebooks for interactive data exploration and transformation, and automated ML pipelines for repeatable, scalable data processing workflows — all co-located with your enterprise data and Linux applications.
 

@@ -1,0 +1,161 @@
+/* ─────────────────────────────────────────────────────────────
+   IBM LinuxONE colour palette for AI on LinuxONE 101.
+   Loaded AFTER ibm-theme.css (see overrides/main.html), so it only
+   re-points colour tokens and adds a few accessibility rules.
+   ibm-theme.css stays identical to the AI on IBM Z 101 copy.
+
+   Palette (from the LinuxONE design specs):
+     Orange        #eb6200   official LinuxONE orange
+     Light Orange  #ff832b
+     Gray 10       #f4f4f4
+     Gray 20       #e0e0e0
+     Cyan 20       #bae6ff
+     White         #ffffff
+     Blue 60       #0f62fe   used as a small accent only
+
+   Accessibility rules used here (WCAG 2.2 AA):
+     - Text needs 4.5:1, large text and UI graphics need 3:1.
+     - #eb6200 on white is only 3.3:1, so it is used for fills, strips
+       and icons. Orange TEXT and links use #a24100 (6.4:1 on white).
+     - Text ON orange fills is dark (#161616): 5.4:1 on #eb6200,
+       7.4:1 on #ff832b. White on #eb6200 would fail.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --lx-orange:            #eb6200;
+  --lx-orange-light:      #ff832b;
+  --lx-orange-text:       #a24100;   /* orange for text and thin lines on white / gray / cyan */
+  --lx-orange-text-hover: #8a3800;
+  --lx-cyan-10:           #e5f6ff;
+  --lx-cyan-20:           #bae6ff;
+  --lx-gray-10:           #f4f4f4;
+  --lx-gray-20:           #e0e0e0;
+  --lx-blue-60:           #0f62fe;
+  --lx-ink:               #161616;
+
+  /* Re-point the tokens that ibm-theme.css already uses everywhere.
+     (Their names say "blue"; the values are now the LinuxONE palette.) */
+  --ibm-blue:        var(--lx-orange-text);
+  --ibm-blue-hover:  var(--lx-orange-text-hover);
+  --ibm-blue-10:     var(--lx-cyan-10);
+  --ibm-blue-20:     var(--lx-cyan-20);
+  --ibm-purple:      var(--lx-orange);
+  --page-bg:         var(--lx-gray-20);
+}
+
+/* ─── Page shell ────────────────────────────────────────────── */
+.md-content { box-shadow: 0 0 0 1px #c6c6c6; }
+
+/* ─── Header, tabs, dropdown ────────────────────────────────── */
+.md-tabs__item--active { border-bottom-color: var(--lx-orange-light); }
+.md-tabs__dropdown { border-top-color: var(--lx-orange-light); }
+.md-footer-meta { border-top: 3px solid var(--lx-orange); }
+
+/* Open the dropdown for keyboard users too, not only on mouse hover */
+.md-tabs__item--dropdown:focus-within .md-tabs__dropdown { display: block; }
+
+/* ─── Links: never underlined, in any state ─────────────────── */
+.md-typeset a,
+.md-typeset a:is(:hover, :focus, :focus-visible, :active) { text-decoration: none; }
+
+/* ─── Page title band: cyan tint with an orange underline ───── */
+.md-content__inner > h1 {
+  background: var(--lx-cyan-10);
+  border-bottom: 4px solid var(--lx-orange);
+}
+.md-typeset h2#where-to-start { border-top-color: var(--lx-orange); }
+
+/* ─── Buttons: orange fill with dark text ───────────────────── */
+.md-typeset .md-button--primary,
+.md-typeset .home-hero .md-button--primary {
+  background: var(--lx-orange);
+  border-color: var(--lx-orange);
+  color: var(--lx-ink);
+}
+.md-typeset .md-button--primary:is(:hover, :focus),
+.md-typeset .home-hero .md-button--primary:hover {
+  background: var(--lx-orange-light);
+  border-color: var(--lx-orange-light);
+  color: var(--lx-ink);
+}
+
+/* ─── Home hero ─────────────────────────────────────────────── */
+.md-typeset .home-hero { border-bottom: 4px solid var(--lx-orange); }
+
+/* ─── "Explore and learn" banners ───────────────────────────── */
+.md-typeset .home-blocks > ul > li > p:first-child { background: var(--lx-orange); }
+.md-typeset .home-blocks > ul > li:nth-child(1) > p:first-child { background: var(--lx-orange-text); }
+.md-typeset .home-blocks > ul > li:nth-child(2) > p:first-child { background: var(--lx-orange); }
+.md-typeset .home-blocks > ul > li:nth-child(3) > p:first-child { background: var(--lx-orange-light); }
+/* Icons: white on dark orange, dark on the two brighter oranges */
+.md-typeset .home-blocks > ul > li:nth-child(2) > p:first-child .twemoji,
+.md-typeset .home-blocks > ul > li:nth-child(3) > p:first-child .twemoji { color: var(--lx-ink); }
+.md-typeset .home-blocks > ul > li:nth-child(2) > p:first-child .twemoji svg,
+.md-typeset .home-blocks > ul > li:nth-child(3) > p:first-child .twemoji svg { fill: var(--lx-ink); }
+
+/* ─── Cards ─────────────────────────────────────────────────── */
+.md-typeset .grid.cards > ul > li:hover {
+  border-color: var(--lx-orange);
+  box-shadow: 0 4px 18px rgba(235, 98, 0, .18);
+}
+.md-typeset .grid.cards.clickable-cards > ul > li:hover {
+  box-shadow: 0 4px 18px rgba(235, 98, 0, .18);
+}
+.md-typeset .grid.cards:is(.no-hover-cards, .neutral-border-cards) > ul > li:hover { border-color: var(--ibm-border); }
+.md-typeset .grid.cards .twemoji { color: var(--lx-orange); }
+
+/* Thick accent strips use the bright orange (a 3:1 graphic is enough) */
+.md-typeset .blueprint-card { border-top-color: var(--lx-orange); }
+.md-typeset .grid.cards.entry-point-cards > ul > li { border-top-color: var(--lx-orange) !important; }
+#ai-value + ul > li { border-left-color: var(--lx-orange); }
+#ai-value + ul > li .twemoji { color: var(--lx-orange); }
+
+/* Step number badge: dark text on orange (white would be 3.3:1) */
+.step-badge { background: var(--lx-orange); color: var(--lx-ink); }
+
+/* ─── Accordions ────────────────────────────────────────────── */
+.md-typeset details.note > summary::before,
+.md-typeset details.note > summary::after,
+.md-typeset .admonition.note > .admonition-title::before { background-color: var(--lx-orange-text); }
+
+/* ─── Tables: gray header, orange rule (white on orange would fail) ── */
+.md-typeset table:not([class]) th {
+  background: var(--lx-gray-20);
+  border-bottom: 3px solid var(--lx-orange);
+  color: var(--lx-ink);
+}
+
+/* ─── Lifecycle matrix (overrides the page's inline <style>) ───
+   Light-to-dark orange per stage. Text and stars are dark on every
+   cell, because gold stars on orange would be unreadable.        */
+.md-typeset .lc-table th { background: var(--lx-gray-10); border-bottom: 3px solid var(--lx-orange); }
+.md-typeset .lc-table .lc-col1 { background: #fff2e8; }
+.md-typeset .lc-table .lc-col2 { background: #ffd9bd; }
+.md-typeset .lc-table .lc-col3 { background: #ffb784; }
+.md-typeset .lc-table .lc-col4 { background: var(--lx-orange-light); }
+.md-typeset .lc-table .lc-col5 { background: var(--lx-orange); color: var(--lx-ink); }
+.md-typeset .lc-table .lc-star-light,
+.md-typeset .lc-table .lc-star-dark { color: var(--lx-ink); }
+/* Legend star under the matrix: same black star as in the table */
+.md-typeset .lc-legend-star { color: var(--lx-ink); font-size: .9rem; font-weight: 700; }
+/* Text label cells (Explainability, TrustyAI): same orange as the AI Governance column, dark text 5.4:1 */
+.md-typeset .lc-table .lc-label { background: var(--lx-orange); color: var(--lx-ink); }
+
+/* ─── Keyboard focus: always visible ────────────────────────── */
+:focus-visible { outline: 3px solid var(--lx-blue-60); outline-offset: 2px; }
+.md-header :focus-visible,
+.md-tabs :focus-visible,
+.md-footer :focus-visible { outline-color: var(--lx-orange-light); }
+/* ibm-theme.css removes the outline on accordions and card links; restore it for keyboard use */
+.md-typeset details > summary:focus-visible { outline: 3px solid var(--lx-blue-60); outline-offset: 2px; }
+.md-typeset .grid.cards.neutral-border-cards > ul > li a:focus-visible { outline: none; }
+.md-typeset .grid.cards > ul > li:has(a:focus-visible) {
+  outline: 3px solid var(--lx-blue-60);
+  outline-offset: 2px;
+}
+
+/* ─── Respect "reduce motion" ───────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .grid.cards > ul > li { transition: none; }
+  .md-typeset .grid.cards > ul > li:hover { transform: none; }
+}

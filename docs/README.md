@@ -1,5 +1,5 @@
 ---
-title: AI on LinuxONE 101 - Overview & Getting Started
+title: Home
 description: Implement AI for business where your enterprise data and transactions reside, enabling real-time intelligence, minimizing latency, and maintaining data colocation on the world's most secure and resilient enterprise Linux server.
 ---
 
@@ -23,17 +23,13 @@ Artificial Intelligence (AI) is enabling organizations to unlock greater value f
 
 <div class="grid cards no-hover-cards" markdown>
 
-- :material-chip:{ .lg }
-
-    **Telum I / Telum II**
+- **Telum I / Telum II**
 
     An AI accelerator inside LinuxONE 4/5 that supports real-time, low-latency inferencing for enterprise applications, close to your data.
 
     [Learn more →](products-tools/hardware-solutions.md#telum)
 
-- :material-expansion-card:{ .lg }
-
-    **IBM Spyre Accelerator**
+- **IBM Spyre Accelerator**
 
     An AI inferencing accelerator card that enables additional use cases on your secure on-prem Linux server, including generative AI.
 
@@ -45,21 +41,15 @@ Artificial Intelligence (AI) is enabling organizations to unlock greater value f
 
 <div class="grid cards no-hover-cards" markdown>
 
-- :material-brain:{ .lg }
-
-    **Real-time AI for online transaction processing (OLTP)**
+- **Real-time AI for online transaction processing (OLTP)**
 
     The on-chip AI accelerator enables low-latency inference, analyzing data as online transaction processing (OLTP) transactions occur. Memory coherence and direct fabric access eliminate bottlenecks for seamless AI execution.
 
-- :material-chart-line:{ .lg }
-
-    **Higher AI throughput**
+- **Higher AI throughput**
 
     Using a single integrated accelerator for AI on an online transaction processing (OLTP) workload on IBM LinuxONE Emperor 5 matches the throughput of running inferencing on a compared remote x86 server with 13 cores.[^1]
 
-- :material-speedometer:{ .lg }
-
-    **Accelerated AI performance**
+- **Accelerated AI performance**
 
     With IBM LinuxONE Emperor 5, process up to 450 billion inference operations per day with 1 ms response time using a Credit Card Fraud Detection Deep Learning model.[^2]
 
@@ -81,7 +71,7 @@ IBM's investment in partnering with clients.
 
     **Client briefing**
 
-    Discussion and demonstration of AI on IBM® LinuxONE strategy and capabilities. Understand where how AI can be leveraged for impact in your business.
+    Discussion and demonstration of AI on IBM® LinuxONE strategy and capabilities. Understand where and how AI can be leveraged for impact in your business.
 
     *1–2 hours · onsite or virtual*
 

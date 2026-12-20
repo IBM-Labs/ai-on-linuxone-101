@@ -1,5 +1,5 @@
 ---
-title: Data & Analytics Tools for IBM LinuxONE
+title: Data & Analytics
 description: Data preparation tools for IBM LinuxONE, including IBM Synthetic Data Sets for privacy-safe AI model development.
 ---
 
@@ -52,7 +52,7 @@ IBM Synthetic Data Sets provides realistic, privacy-safe artificial data for key
 
     - [IBM Synthetic Data Sets product page](https://www.ibm.com/products/synthetic-data-sets)
     - [IBM Synthetic Data Sets documentation](https://www.ibm.com/docs/en/synthetic-data-sets)
-    - [AI on Z Solution Templates](https://ambitus.github.io/aionz-solution-templates/) — End-to-end examples using synthetic datasets
+    - [AI on LinuxONE Solution Templates](https://ambitus.github.io/aionz-solution-templates/) — End-to-end examples using synthetic datasets
 
 ---
 
@@ -77,11 +77,11 @@ IBM Synthetic Data Sets provides realistic, privacy-safe artificial data for key
 
     - IBM Z Accelerated for Triton Inference Server
     - IBM Z Accelerated Serving for TensorFlow
-    - Red Hat AI Inference Server on IBM LinuxONE
+    - Red Hat AI Inference on IBM LinuxONE
 
 - **[AI Platforms](ai-platforms.md)**
 
-    - AI Optimizer for IBM LinuxONE
+    - AI Optimizer for LinuxONE
     - Red Hat OpenShift AI
     - watsonx.ai
     - watsonx.governance

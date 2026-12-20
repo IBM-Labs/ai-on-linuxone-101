@@ -1,5 +1,5 @@
 ---
-title: AI Lifecycle Overview - AI on LinuxONE
+title: AI Lifecycle Overview
 description: Understand the complete AI lifecycle on IBM LinuxONE from data preparation and model training to deployment, serving, and governance.
 ---
 
@@ -104,7 +104,7 @@ Explore which products and tools support each stage of the AI lifecycle on **Lin
   <td class="lc-col1"></td><td class="lc-col2"></td><td class="lc-col3"></td><td class="lc-col4"><span class="lc-star-dark">★</span></td><td class="lc-label">TrustyAI</td>
 </tr>
 <tr>
-  <td><a href="../../products-tools/inference-serving/#rh-inference">Red Hat AI Inference Server</a></td>
+  <td><a href="../../products-tools/inference-serving/#rh-inference">Red Hat AI Inference</a></td>
   <td></td><td></td><td></td><td class="lc-col4"></td><td></td>
 </tr>
 <tr>
@@ -120,4 +120,4 @@ Explore which products and tools support each stage of the AI lifecycle on **Lin
 
 **\*** Available in IBM Container Registry, with support included in AI Toolkit for IBM Z and IBM LinuxONE
 
-⭐ = Most used capability
+<span class="lc-legend-star">★</span> = Most used capability

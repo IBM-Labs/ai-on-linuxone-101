@@ -1,5 +1,5 @@
 ---
-title: Additional Solution Blueprints - AI on LinuxONE
+title: Additional Solution Blueprints
 description: Step-by-step AI solution blueprints for generative AI, credit risk, health insurance claims, and data preprocessing on IBM LinuxONE.
 ---
 
@@ -17,7 +17,7 @@ Additional AI solution patterns for IBM LinuxONE — covering generative AI, cre
 
 - **Document Intelligence with Spyre**
 
-    A reference implementation for running IBM Granite LLM inference on Red Hat AI Inference Server, leveraging the IBM Spyre Accelerator on IBM LinuxONE.
+    A reference implementation for running IBM Granite LLM inference on Red Hat AI Inference, leveraging the IBM Spyre Accelerator on IBM LinuxONE.
 
     **[View on GitHub →](https://github.com/ambitus/aionz-st-document-intelligence-with-rhaiis-leveraging-ibm-spyre)**
 
