@@ -31,7 +31,7 @@ Regulatory expectations around fairness, explainability, accountability, and aud
 
 ## Who is this stage for?
 
-AI governance is typically owned by **AI Governance Leads** and **AI Risk and Compliance Managers**, with ML Engineers, Data Scientists, and Data Engineers as key contributors. AI Governance Leads set compliance requirements and oversee model accountability; Data Scientists interpret monitoring results and determine when retraining is needed. On IBM LinuxONE, IT Architects ensure governance tooling integrates with existing Linux and containerized application infrastructure.
+AI governance is typically owned by **AI Governance Leads** and **AI Risk and Compliance Managers**, with ML Engineers, Data Scientists, and Data Engineers as key contributors. AI Governance Leads set compliance requirements and oversee model accountability; Data Scientists interpret monitoring results and determine when retraining is needed.
 
 ## Where to Start { #where-to-start }
 
@@ -39,7 +39,7 @@ Start with the governance capabilities available on IBM LinuxONE. The tools belo
 
 ### Governance Tools on IBM LinuxONE { #governance-tools }
 
-The following tools provide governance capabilities for models on IBM LinuxONE. TrustyAI runs directly within Red Hat OpenShift AI on IBM LinuxONE. watsonx.governance is now supported on IBM LinuxONE via IBM Software Hub 5.4.0 and is available both on-platform and off-platform.
+The following tools provide governance capabilities for models on IBM LinuxONE.
 
 ??? note "Keep deployed models accountable without leaving your OpenShift environment · Red Hat OpenShift AI<br><span class='accordion-sub'>Your models are deployed on Red Hat OpenShift AI on IBM LinuxONE and you need bias detection, explainability, drift monitoring, and LLM guardrails integrated into your containerized AI platform.</span>"
 
@@ -60,7 +60,7 @@ The following tools provide governance capabilities for models on IBM LinuxONE. 
 
     - **AI Factsheets** — automatic capture of model metadata, end-to-end lineage tracking, centralized audit documentation, and simplified regulatory reporting
     - **OpenScale Monitoring** — continuous monitoring of model quality, fairness monitoring for bias detection, drift detection for data and behavior changes, and explainability insights
-    - **Watson Machine Learning** — model deployment and lifecycle management for ML workloads with integration into governance and monitoring
+    - **watson Machine Learning** — model deployment and lifecycle management for ML workloads with integration into governance and monitoring
 
     *Common approach:* Deploy watsonx.governance on IBM LinuxONE via IBM Software Hub → Enable AI Factsheets for model lineage → Configure OpenScale Monitoring for fairness, drift, and explainability → Use compliance reporting for regulatory audit.
 
@@ -76,6 +76,6 @@ You've reached the end of the AI lifecycle. Governance feeds back into the begin
 
 - **[Getting Help & Resources](../getting-help/terminology.md)**
 
-    Ready to begin? See resources, contacts, and IBM Technology Expert Labs services to help you start your AI on IBM LinuxONE journey.
+    See resources, contacts, and IBM Technology Expert Labs services to help you start your AI on IBM LinuxONE journey.
 
 </div>

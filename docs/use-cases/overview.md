@@ -1,5 +1,5 @@
 ---
-title: Use Cases & AI Entry Points - AI on LinuxONE
+title: Use Cases Overview
 description: Explore common AI entry points on IBM LinuxONE including turnkey and embedded ISV solutions, IBM and vendor models, and custom model development.
 ---
 
@@ -11,7 +11,9 @@ Organizations adopt AI on IBM LinuxONE differently based on their business goals
 
 ### The Three AI Entry Points { #ai-entry-points }
 
-AI client engagements on IBM LinuxONE start from one of three entry points depending on your existing assets, skills, and goals. All three paths lead to AI insights infused into your business applications.
+While AI implementations vary, many follow a similar path from identifying a business problem to delivering AI-driven outcomes. The three entry points below reflect common approaches organizations take when adopting AI on IBM LinuxONE.
+
+![The Three AI Entry Points: Turnkey solution, Select model via IBM or vendor, and Build your own model, all leading to Deploy model and application calls to AI](ai-entry-points-diagram.png)
 
 
 <div class="grid cards entry-point-cards" markdown>
@@ -20,7 +22,7 @@ AI client engagements on IBM LinuxONE start from one of three entry points depen
 
     *Pre-integrated & packaged solutions for specific business use cases.*
 
-    Ecosystem partners offer pre-built AI solutions ready to deploy with minimal setup. These solutions embed AI directly into core banking and payments platforms or provide vendor-managed models purpose-built for specific domains — such as anti-money laundering and fraud detection.
+    Ecosystem partners offer pre-built AI solutions ready to deploy with minimal setup. These solutions embed AI directly into core banking and payments platforms or provide vendor-managed models purpose-built for specific domains.
 
     **When to choose this entry point**
 

@@ -1,11 +1,11 @@
 ---
-title: AI Frameworks & Developer Tools on IBM LinuxONE
+title: AI Frameworks & Dev Tools
 description: Accelerated open-source AI frameworks for IBM LinuxONE, including the AI Toolkit, Snap ML, TensorFlow, and PyTorch.
 ---
 
 # AI Frameworks & Dev Tools
 
-This page covers the open-source frameworks and IBM-optimized libraries you use to build and train models on IBM Z. It includes familiar tools like IBM Z Accelerated for TensorFlow and IBM Z Accelerated for PyTorch with built-in optimization for IBM Z hardware, and paired with enterprise level support.
+This page covers the open-source frameworks and IBM-optimized libraries you use to build and train models on IBM LinuxONE. It includes familiar tools like IBM Z Accelerated for TensorFlow and IBM Z Accelerated for PyTorch with built-in optimization for IBM LinuxONE hardware, and paired with enterprise level support.
 
 <div id="ai-toolkit"></div>
 
@@ -13,11 +13,11 @@ This page covers the open-source frameworks and IBM-optimized libraries you use 
 
     **AI Lifecycle:** [Build & Train Models](../build-model/build-model.md) · [Deploy Models](../deploy-models/deploy-models.md) · [Serve Models](../serve-model/serve-model.md)
 
-    The AI Toolkit for IBM LinuxONE is a family of popular open-source AI frameworks across various phases of AI lifecycle along IBM Elite Support, adapted and optimized for IBM Z hardware.
+    The AI Toolkit for IBM LinuxONE is a family of popular open-source AI frameworks across various phases of AI lifecycle along IBM Elite Support, adapted and optimized for IBM LinuxONE hardware.
 
     The AI Toolkit for IBM LinuxONE enables enterprise customers to operationalize popular open-source AI frameworks directly within their core mainframe environment.
 
-    This allows data science teams to build, train, and validate models using familiar top open-source AI frameworks (e.g., PyTorch, TensorFlow, Snap ML, ONNX Runtime, scikit-learn) and provides frictionless deployment of these models trained on cloud or x86 environments to be ported to z/OS with minimal code refactoring, drastically reducing deployment cycles.
+    This allows data science teams to build, train, and validate models using familiar top open-source AI frameworks (e.g., PyTorch, TensorFlow, Snap ML, ONNX Runtime, scikit-learn) and provides frictionless deployment of these models trained on cloud or x86 environments with minimal code refactoring, drastically reducing deployment cycles.
 
     This helps Customers with Enterprise-Grade Security, Compliance, and Governance by Keeping sensitive enterprise data within the hardened, encrypted security boundary of IBM LinuxONE and minimizing regulatory compliance exposure.
 
@@ -36,7 +36,7 @@ This page covers the open-source frameworks and IBM-optimized libraries you use 
     | Component | Notes |
     |----|----|
     | Deep Learning Compiler for IBM LinuxONE | ONNX-MLIR based compiler targeting Telum AI accelerator for Ultra Low latency In-transaction AI |
-    | Snap ML for IBM LinuxONE | High-performance AI training and inference for traditional Machine Learning models |
+    | Snap ML for IBM LinuxONE | High-performance AI training and inference for machine learning models |
     | PyTorch for IBM LinuxONE | Optimized PyTorch Deep learning framework with on Chip AI acceleration support |
     | TensorFlow for IBM LinuxONE | Optimized TensorFlow Deep learning distribution with on Chip AI acceleration support |
     | TensorFlow Serving for IBM LinuxONE | Production model server for TensorFlow Models |
@@ -110,7 +110,7 @@ This page covers the open-source frameworks and IBM-optimized libraries you use 
 
     TensorFlow is a popular open-source machine learning and artificial intelligence framework developed by Google. It provides an end-to-end ecosystem of tools, libraries, and community resources that allow developers to design, train, and deploy deep learning models. Built around the concept of multidimensional data arrays known as "tensors," TensorFlow excels at complex tasks such as computer vision, natural language processing, and predictive analytics.
 
-    TensorFlow can be used on IBM LinuxONE on Linux environments and z/OS Container Extensions. On IBM LinuxONE, TensorFlow is built to use the vector architecture for training and inference operations. On IBM LinuxONE 4 and 5 hardware, TensorFlow can now leverage new acceleration capabilities enabled by the Telum I and Telum II processors.
+    TensorFlow can be used on IBM LinuxONE in Linux environments. On IBM LinuxONE, TensorFlow is built to use the vector architecture for training and inference operations. On IBM LinuxONE 4 and 5 hardware, TensorFlow can now leverage new acceleration capabilities enabled by the Telum I and Telum II processors.
 
     With TensorFlow Serving, you can expose REST and gRPC endpoints for model inference requests. This supports high throughput, low latency inference serving.
 
@@ -183,11 +183,11 @@ This page covers the open-source frameworks and IBM-optimized libraries you use 
 
     - IBM Z Accelerated for Triton Inference Server
     - IBM Z Accelerated Serving for TensorFlow
-    - Red Hat AI Inference Server on IBM LinuxONE
+    - Red Hat AI Inference on IBM LinuxONE
 
 - **[AI Platforms](ai-platforms.md)**
 
-    - AI Optimizer for IBM LinuxONE
+    - AI Optimizer for LinuxONE
     - Red Hat OpenShift AI
     - watsonx.ai
     - watsonx.governance

@@ -1,11 +1,11 @@
 ---
-title: Enterprise AI Platforms on IBM LinuxONE
+title: AI Platforms
 description: Enterprise platforms for the AI lifecycle on IBM LinuxONE, including AI Optimizer, Red Hat OpenShift AI, watsonx.ai, and watsonx.governance.
 ---
 
 # AI Platforms
 
-This page covers the platforms that manage the AI lifecycle on IBM Z, from model training and deployment to governance. Each one covers a different part of that lifecycle, and some overlap. Knowing which platform fits your use case is the first step before looking at frameworks or serving tools.
+This page covers the platforms that manage the AI lifecycle on IBM LinuxONE, from model training and deployment to governance. Each one covers a different part of that lifecycle, and some overlap. Knowing which platform fits your use case is the first step before looking at frameworks or serving tools.
 
 <div id="ai-optimizer"></div>
 
@@ -13,7 +13,7 @@ This page covers the platforms that manage the AI lifecycle on IBM Z, from model
 
     **AI Lifecycle:** [Deploy Models](../deploy-models/deploy-models.md) · [Serve Models](../serve-model/serve-model.md)
 
-    AI Optimizer for IBM Z and LinuxONE is an all-in-one inferencing stack that simplifies deployment, management, routing, and monitoring of AI workloads on LinuxONE. Delivered as a single software appliance, it provides organizations with a pre-configured environment for deploying and operating AI inferencing workloads while minimizing setup complexity.
+    AI Optimizer for LinuxONE is an all-in-one inferencing stack that simplifies deployment, management, routing, and monitoring of AI workloads on LinuxONE. Delivered as a single software appliance, it provides organizations with a pre-configured environment for deploying and operating AI inferencing workloads while minimizing setup complexity.
 
     Designed to serve as the inferencing layer for IBM Spyre Accelerator, AI Optimizer enables organizations to manage local and remote AI models through a single platform. The solution helps enterprises operationalize AI workloads while maintaining visibility, governance, and control across hybrid AI environments.
 
@@ -37,7 +37,7 @@ This page covers the platforms that manage the AI lifecycle on IBM Z, from model
 
     #### Getting Started
 
-    - [AI Optimizer for IBM Z and LinuxONE documentation overview](https://www.ibm.com/docs/en/ai-optimizer-for-z/3.1.1?topic=overview-ai-optimizer-z-linuxone)
+    - [AI Optimizer for LinuxONE documentation overview](https://www.ibm.com/docs/en/ai-optimizer-for-z/3.1.1?topic=overview-ai-optimizer-z-linuxone)
     - [AI Optimizer full documentation](https://www.ibm.com/docs/en/ai-optimizer-for-z)
 
 <div id="rhoai"></div>
@@ -54,10 +54,10 @@ This page covers the platforms that manage the AI lifecycle on IBM Z, from model
 
     - JupyterHub based data science workbenches for model development and experimentation
     - Kubeflow Pipelines for building, scheduling, and monitoring machine learning workflows
-    - Integrated model serving through KServe, NVIDIA Triton Inference Server, and Red Hat AI Inference Server
+    - Integrated model serving through KServe, NVIDIA Triton Inference Server, and Red Hat AI Inference
     - Centralized model registry for tracking model versions and deployment history
     - TrustyAI for fairness monitoring and model drift detection
-    - Support for deploying and serving large language models through Red Hat AI Inference Server
+    - Support for deploying and serving large language models through Red Hat AI Inference
     - A consistent platform across LinuxONE, on premises OpenShift environments, and cloud based OpenShift deployments
 
     #### On LinuxONE
@@ -80,7 +80,7 @@ This page covers the platforms that manage the AI lifecycle on IBM Z, from model
 
     **AI Lifecycle:** [Prepare Data](../prepare-data/prepare-data.md) · [Build & Train Models](../build-model/build-model.md) · [Deploy Models](../deploy-models/deploy-models.md)
 
-    IBM watsonx.ai is IBM's AI studio for building, training, tuning, evaluating, and deploying AI models. It supports both traditional machine learning and generative AI workloads in a single environment.
+    IBM watsonx.ai is IBM's AI studio for building, training, tuning, evaluating, and deploying AI models. It supports both machine learning and generative AI workloads in a single environment.
 
     The platform is designed for data scientists, ML engineers, and application developers who want one place to manage AI projects from experimentation through deployment. Instead of moving between separate tools for notebooks, model training, prompt engineering, deployment, and model management, teams can work within a single platform.
 
@@ -119,7 +119,7 @@ This page covers the platforms that manage the AI lifecycle on IBM Z, from model
 
     **AI Lifecycle:** [AI Governance](../ai-governance/ai-governance.md)
 
-    IBM watsonx.governance model management and Risk and Compliance Management helps organizations track, monitor, and govern AI systems throughout their lifecycle. It supports traditional machine learning models, generative AI applications, and AI agents.
+    IBM watsonx.governance model management and Risk and Compliance Management helps organizations track, monitor, and govern AI systems throughout their lifecycle. It supports machine learning models, generative AI applications, and AI agents.
 
     The platform is designed for AI governance teams, model risk managers, compliance teams, and data scientists who need visibility into how AI systems are built, deployed, and managed. It helps organizations document AI assets, monitor model behavior, evaluate risk, and demonstrate compliance with internal policies and external regulations.
 
@@ -179,7 +179,7 @@ This page covers the platforms that manage the AI lifecycle on IBM Z, from model
 
     - IBM Z Accelerated for Triton Inference Server
     - IBM Z Accelerated Serving for TensorFlow
-    - Red Hat AI Inference Server on IBM LinuxONE
+    - Red Hat AI Inference on IBM LinuxONE
 
 - **[Hardware](hardware-solutions.md)**
 

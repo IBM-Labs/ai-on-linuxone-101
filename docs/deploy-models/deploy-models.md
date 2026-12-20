@@ -1,6 +1,6 @@
 ---
 title: Deploy Models
-description: Package, compile, and deploy AI models on IBM LinuxONE using PMML, ONNX, the IBM Z Deep Learning Compiler, and Red Hat AI Inference Server.
+description: Package, compile, and deploy AI models on IBM LinuxONE using PMML, ONNX, the IBM Z Deep Learning Compiler, and Red Hat AI Inference.
 ---
 
 # Deploy Models { #overview }
@@ -19,7 +19,7 @@ IBM LinuxONE supports multiple deployment paths based on the model type and targ
 
     Export to ONNX (deep learning) or PMML (machine learning). Native TensorFlow SavedModels can deploy directly without conversion.
 
-- **Optimize for h/w acceleration on IBM LinuxONE**
+- **Optimize for hardware acceleration on IBM LinuxONE**
 
     Deep learning models and encoder LLMs: compile with zDLC after ONNX conversion to target the Telum on-chip AI accelerator. LLMs on Spyre are served natively — no ONNX conversion required.
 
@@ -47,11 +47,9 @@ Machine learning models are deployed via PMML. Some model types (e.g., gradient 
 
 ??? note "Package a machine learning model in a portable format for production · PMML · IBM Z Accelerated SnapML<br><span class='accordion-sub'>You have a model trained with IBM Z Accelerated SnapML, scikit-learn, XGBoost, or another machine learning framework and need to move it to production on IBM LinuxONE.</span>"
 
-    [PMML](../products-tools/model-formats.md#pmml) · [IBM Z Accelerated SnapML](../products-tools/ai-frameworks.md#snapml)
-
     **→ Export to [PMML](../products-tools/model-formats.md#pmml)** and deploy via IBM LinuxONE serving tools or Red Hat OpenShift AI. PMML provides a portable format that does not require the original training framework at inference time, and is supported by IBM LinuxONE serving tools.
 
-    *Common approach:* Train with IBM Z Accelerated SnapML or scikit-learn → Export to PMML → Deploy and score via IBM LinuxONE serving tools or Red Hat OpenShift AI on IBM LinuxONE.
+    *Common approach:* Train with [IBM Z Accelerated SnapML](../products-tools/ai-frameworks.md#snapml) or scikit-learn → Export to PMML → Deploy and score via IBM LinuxONE serving tools or Red Hat OpenShift AI on IBM LinuxONE.
 
     *Note: IBM Z Accelerated SnapML is primarily a training technology. Deployment begins after exporting the PMML model.*
 
@@ -91,23 +89,23 @@ Deep learning models and encoder LLMs follow the same path to enable **Telum on-
 
 **Decoder LLMs always use Spyre.** Encoder LLMs may also choose Spyre over the Telum on-chip AI accelerator depending on Application SLAs, model size, and hardware availability. The tools in this subsection are specific to Spyre-accelerated LLM workloads.
 
-??? note "Decoder LLMs and encoder LLMs on Spyre · Red Hat AI Inference Server<br><span class='accordion-sub'>You are deploying a decoder LLM (e.g., Llama, Granite) or an encoder LLM on Spyre and want a dedicated inference server without the full Red Hat OpenShift AI platform. No ONNX conversion is required — LLMs are served natively.</span>"
+??? note "Decoder LLMs and encoder LLMs on Spyre · Red Hat AI Inference<br><span class='accordion-sub'>You are deploying a decoder LLM or an encoder LLM on Spyre and want a dedicated inference server without the full Red Hat OpenShift AI platform.</span>"
 
-    **→ Use [Red Hat AI Inference Server](../products-tools/inference-serving.md#rh-inference).** This is the recommended path for LLM inference on Spyre without requiring the full Red Hat OpenShift AI platform. Supports Granite, Llama, and other models — no ONNX conversion required. Not used for machine learning or deep learning models on the Telum II accelerator.
+    **→ Use [Red Hat AI Inference](../products-tools/inference-serving.md#rh-inference).** This is the recommended path for LLM inference on Spyre without requiring the full Red Hat OpenShift AI platform. No ONNX conversion required. Not used for machine learning or deep learning models on the Telum II accelerator.
 
-    *Common approach:* Source or fine-tune an LLM → Deploy natively via Red Hat AI Inference Server with Spyre acceleration on IBM LinuxONE.
+    *Common approach:* Source or fine-tune an LLM → Deploy natively via Red Hat AI Inference with Spyre acceleration on IBM LinuxONE.
 
-??? note "Deploy LLMs with unified platform management · Red Hat OpenShift AI<br><span class='accordion-sub'>You need centralized pipeline management, model catalogs, and monitoring around your LLM deployment across Spyre and Telum II. No ONNX conversion is required for LLMs — they are served natively through the Red Hat AI Inference Server runtime embedded in OpenShift AI.</span>"
+??? note "Deploy LLMs with unified platform management · Red Hat OpenShift AI<br><span class='accordion-sub'>You need centralized pipeline management, model catalogs, and monitoring around your LLM deployment across Spyre and Telum II.</span>"
 
-    **→ Use [Red Hat OpenShift AI](../products-tools/ai-platforms.md#rhoai).** Both Red Hat AI Inference Server and Red Hat OpenShift AI are valid paths for LLM inference on Spyre — no ONNX conversion required for either. Choose OpenShift AI when you need the broader platform: deployment pipelines, model governance, and unified management across Spyre and Telum II on IBM LinuxONE.
+    **→ Use [Red Hat OpenShift AI](../products-tools/ai-platforms.md#rhoai).** Both Red Hat AI Inference and Red Hat OpenShift AI are valid paths for LLM inference on Spyre — no ONNX conversion required for either. Choose OpenShift AI when you need the broader platform: deployment pipelines, model governance, and unified management across Spyre and Telum II on IBM LinuxONE.
 
-    *Common approach:* Deploy LLMs through OpenShift AI using the [Red Hat AI Inference Server](../products-tools/inference-serving.md#rh-inference) runtime for Spyre workloads, or [IBM Z Accelerated for Triton Inference Server](../products-tools/inference-serving.md#triton) for Telum II workloads — all managed from a unified AI platform on IBM LinuxONE.
+    *Common approach:* Deploy LLMs through OpenShift AI using the [Red Hat AI Inference](../products-tools/inference-serving.md#rh-inference) runtime for Spyre workloads, or [IBM Z Accelerated for Triton Inference Server](../products-tools/inference-serving.md#triton) for Telum II workloads — all managed from a unified AI platform on IBM LinuxONE.
 
-??? note "Intelligently distribute inference workloads across on-platform and cloud environments · AI Optimizer for IBM Z and LinuxONE<br><span class='accordion-sub'>You have a hybrid deployment that spans IBM LinuxONE and other platforms (cloud, GPU clusters), and you need intelligent routing of LLM inference requests to the most optimal platform.</span>"
+??? note "Deploy and manage LLMs on IBM Z and LinuxONE · AI Optimizer for LinuxONE<br><span class='accordion-sub'>You want to deploy and manage large language models (LLMs) on LinuxONE, leveraging IBM Spyre accelerators for on-premises generative AI inference.</span>"
 
-    **→ Use [AI Optimizer for IBM LinuxONE](../products-tools/ai-platforms.md#ai-optimizer).** AI Optimizer is a policy-driven inference gateway that routes inference requests to the most optimal endpoint (Spyre, Telum II, or external) and integrates [Red Hat AI Inference Server](../products-tools/inference-serving.md#rh-inference) for Spyre workloads.
+    **→ Use [AI Optimizer for LinuxONE](../products-tools/ai-platforms.md#ai-optimizer).** AI Optimizer provides an integrated inference stack for deploying, managing, and monitoring LLMs on IBM Spyre accelerators. It integrates with [Red Hat AI Inference](../products-tools/inference-serving.md#rh-inference) to serve supported models.
 
-    *Common approach:* Deploy AI Optimizer as the inference gateway on IBM LinuxONE → Register on-platform and external LLMs → Route inference requests to Spyre via the embedded Red Hat AI Inference Server or to an external environment based on configured policy.
+    *Common approach:* Deploy AI Optimizer on IBM LinuxONE → Select and deploy supported LLMs → Configure model parameters → Expose deployed models through inference APIs.
 
 ## Next Steps { #next-steps }
 

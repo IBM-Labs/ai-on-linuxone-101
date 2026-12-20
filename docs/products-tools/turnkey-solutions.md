@@ -1,5 +1,5 @@
 ---
-title: Turnkey & Embedded AI ISV Solutions on IBM LinuxONE
+title: Turnkey and Embedded AI ISV Solutions
 description: Pre-built, ready-to-deploy AI solutions from IBM and partners for fraud detection, payments, AML, and enterprise workflows on IBM LinuxONE.
 ---
 
@@ -80,11 +80,11 @@ These are modular, standalone AI applications built by ecosystem partners that r
 
     - IBM Z Accelerated for Triton Inference Server
     - IBM Z Accelerated Serving for TensorFlow
-    - Red Hat AI Inference Server on IBM LinuxONE
+    - Red Hat AI Inference on IBM LinuxONE
 
 - **[AI Platforms](ai-platforms.md)**
 
-    - AI Optimizer for IBM LinuxONE
+    - AI Optimizer for LinuxONE
     - Red Hat OpenShift AI
     - watsonx.ai
     - watsonx.governance

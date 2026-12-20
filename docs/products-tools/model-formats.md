@@ -1,11 +1,11 @@
 ---
-title: AI Model Formats & Deep Learning Compilers - IBM LinuxONE
+title: Model Formats & Compilers
 description: Interoperable AI model formats and optimization tools for IBM LinuxONE, including ONNX, PMML, and the IBM Z Deep Learning Compiler (zDLC).
 ---
 
 # Model Formats & Compilers
 
-Before a model can run on IBM Z, it usually needs to be in the right format. ONNX and PMML are the two main interchange formats, and the IBM Z Deep Learning Compiler converts ONNX models into artifacts optimized for the Telum on-chip accelerator.
+Before a model can run on IBM LinuxONE, it usually needs to be in the right format. ONNX and PMML are the two main interchange formats, and the IBM Z Deep Learning Compiler converts ONNX models into artifacts optimized for the Telum on-chip accelerator.
 
 <div id="onnx"></div>
 
@@ -53,7 +53,7 @@ Before a model can run on IBM Z, it usually needs to be in the right format. ONN
 
 ??? note "PMML Model Format"
 
-    PMML (Predictive Model Markup Language) is a standard format for exchanging and deploying traditional machine learning models. Models converted to PMML can be used with IBM Snap ML, and tree-based models can take advantage of IBM AI acceleration capabilities on IBM LinuxONE. PMML also provides a portable way to move models between training and deployment environments.
+    PMML (Predictive Model Markup Language) is a standard format for exchanging and deploying machine learning models. Models converted to PMML can be used with IBM Snap ML, and tree-based models can take advantage of IBM AI acceleration capabilities on IBM LinuxONE. PMML also provides a portable way to move models between training and deployment environments.
 
     In LinuxONE environments, PMML is commonly used to deploy models trained with popular machine learning frameworks while maintaining portability and interoperability across platforms.
 
@@ -86,7 +86,7 @@ Before a model can run on IBM Z, it usually needs to be in the right format. ONN
 
     The Deep Learning Compiler for IBM LinuxONE is an enterprise-grade compilation framework built on open-source [ONNX-MLIR](https://github.com/onnx/onnx-mlir) (Multi-Level Intermediate Representation) technology. It converts open-format deep learning models (such as ONNX outputs from PyTorch or TensorFlow) into optimized C/C++ shared libraries specifically tuned for the IBM LinuxONE architecture.
 
-    Rather than interpreting model graphs at runtime, DLC compiles deep learning models into native binary representations. It applies low-level hardware optimizations, graph fusions, and quantization techniques while offloading mathematical execution directly to specialized on-chip accelerators—such as the IBM Telum Integrated Accelerator for AI (NNPA)—both in Linux and z/OS environments.
+    Rather than interpreting model graphs at runtime, DLC compiles deep learning models into native binary representations. It applies low-level hardware optimizations, graph fusions, and quantization techniques while offloading mathematical execution directly to specialized on-chip accelerators, such as the IBM Telum Integrated Accelerator for AI (NNPA), in Linux environments.
 
     This gives business benefits of Ultra-Low Latency In-Transaction AI and Seamless Hardware Acceleration to customers.
 
@@ -106,7 +106,7 @@ Before a model can run on IBM Z, it usually needs to be in the right format. ONN
 
     #### IBM Telum Integrated Accelerator for AI
 
-    IBM Research enhanced the IBM Deep Learning Compiler to target the IBM Integrated Accelerator for AI for a variety of ONNX primitives. This support has been contributed to ONNX-MLIR, which is the foundation for the IBM Deep Learning Compiler. ONNX-MLIR has been updated to support IBM z17's new Telum II processor.
+    IBM Research enhanced the IBM Deep Learning Compiler to target the IBM Integrated Accelerator for AI for a variety of ONNX primitives. This support has been contributed to ONNX-MLIR, which is the foundation for the IBM Deep Learning Compiler.
 
     The IBM Deep Learning Compiler compiles ONNX models into optimized s390x binaries that automatically offload eligible operations to the Telum on-chip AI accelerator via the zDNN library — no manual mapping required. It is based on the open-source ONNX-MLIR project with IBM Research enhancements contributed upstream.
 
@@ -163,11 +163,11 @@ Before a model can run on IBM Z, it usually needs to be in the right format. ONN
 
     - IBM Z Accelerated for Triton Inference Server
     - IBM Z Accelerated Serving for TensorFlow
-    - Red Hat AI Inference Server on IBM LinuxONE
+    - Red Hat AI Inference on IBM LinuxONE
 
 - **[AI Platforms](ai-platforms.md)**
 
-    - AI Optimizer for IBM LinuxONE
+    - AI Optimizer for LinuxONE
     - Red Hat OpenShift AI
     - watsonx.ai
     - watsonx.governance

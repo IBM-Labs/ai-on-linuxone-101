@@ -75,13 +75,17 @@ You need to develop neural networks for computer vision, natural language proces
 
 When working with foundation models on IBM LinuxONE, there are three paths: use a pre-built LLM as-is, fine-tune a pre-built LLM on your data, or build and train a custom SLM or encoder. If your use case is satisfied by a standard foundation model without any modification, skip this stage — go directly to [Deploy Models](../deploy-models/deploy-models.md#llm-spyre).
 
-??? note "1. Fine-tune a pre-built LLM on enterprise data · Red Hat OpenShift AI<br><span class='accordion-sub'>Adapt a pre-built foundation model to your domain data while keeping training data on-premises.</span>"
+??? note "Fine-tune a pre-built LLM on enterprise data · Red Hat OpenShift AI<br><span class='accordion-sub'>Adapt a pre-built foundation model to your domain data while keeping training data on-premises.</span>"
 
-    **→ Fine-tune a foundation model on your domain data** using [Red Hat OpenShift AI](../products-tools/ai-platforms.md#rhoai) on IBM LinuxONE. RHOAI provides OpenShift-based workbenches for model development and experimentation, and Kubeflow Pipelines for automating training workflows — including data preparation, validation, and the tuning run itself. Training data stays on-premises throughout. Once fine-tuned, deploy the model to [Red Hat AI Inference Server](../products-tools/inference-serving.md#rh-inference) on IBM LinuxONE.
+    **→ Fine-tune a foundation model on your domain data** using [Red Hat OpenShift AI](../products-tools/ai-platforms.md#rhoai) on IBM LinuxONE. RHOAI provides OpenShift-based workbenches for model development and experimentation, and Kubeflow Pipelines for automating training workflows. Training data stays on-premises throughout.
 
-??? note "2. Build & train custom Small Language Models (SLMs) or encoders · IBM Z Accelerated for PyTorch · Red Hat OpenShift AI<br><span class='accordion-sub'>Build and train a compact, task-specific model from scratch — such as a domain encoder or small transformer — directly on IBM LinuxONE.</span>"
+    *Common approach:* Develop and experiment in a Red Hat OpenShift AI workbench → Automate data preparation, validation, and the tuning run with Kubeflow Pipelines → Deploy the fine-tuned model to [Red Hat AI Inference](../products-tools/inference-serving.md#rh-inference) on IBM LinuxONE.
 
-    **→ Train custom architectures using [IBM Z Accelerated for PyTorch](../products-tools/ai-frameworks.md#pytorch)** natively on IBM LinuxONE. IBM Z Accelerated for PyTorch supports language processing and computer vision workloads, including Transformer-based architectures such as encoders, and uses the Telum on-chip AI accelerator via NNPA instructions for inference. It is available as a container image from the IBM Container Registry as part of the [AI Toolkit for IBM LinuxONE](../products-tools/ai-frameworks.md#ai-toolkit). Training workflows can be automated using [Red Hat OpenShift AI](../products-tools/ai-platforms.md#rhoai) Kubeflow Pipelines for data preparation, validation, and the training run itself. Once trained, export the model to ONNX and proceed to [Deploy Models](../deploy-models/deploy-models.md#deep-learning) for compilation and serving steps.
+??? note "Build & train custom Small Language Models (SLMs) or encoders · IBM Z Accelerated for PyTorch · Red Hat OpenShift AI<br><span class='accordion-sub'>Build and train a compact, task-specific model from scratch — such as a domain encoder or small transformer — directly on IBM LinuxONE.</span>"
+
+    **→ Train custom architectures using [IBM Z Accelerated for PyTorch](../products-tools/ai-frameworks.md#pytorch)** natively on IBM LinuxONE. It supports language processing and computer vision workloads, including Transformer-based architectures such as encoders, and is available as a container image from the IBM Container Registry as part of the [AI Toolkit for IBM LinuxONE](../products-tools/ai-frameworks.md#ai-toolkit).
+
+    *Common approach:* Train with IBM Z Accelerated for PyTorch (optionally automating data preparation, validation, and the training run with [Red Hat OpenShift AI](../products-tools/ai-platforms.md#rhoai) Kubeflow Pipelines) → Export to ONNX → Compile and serve as described in [Deploy Models](../deploy-models/deploy-models.md#deep-learning).
 
 ## Next Steps { #next-steps }
 

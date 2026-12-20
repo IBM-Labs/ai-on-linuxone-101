@@ -1,5 +1,5 @@
 ---
-title: Products & Tools Overview - AI on LinuxONE
+title: Products & Tools Overview
 description: Explore the full stack of AI products and tools for IBM LinuxONE, from hardware accelerators and frameworks to inference servers and platforms.
 ---
 
@@ -32,11 +32,11 @@ IBM LinuxONE offers a comprehensive stack of AI products and tools — spanning 
 
     - IBM Z Accelerated for Triton Inference Server
     - IBM Z Accelerated Serving for TensorFlow
-    - Red Hat AI Inference Server on IBM LinuxONE
+    - Red Hat AI Inference on IBM LinuxONE
 
 - **[AI Platforms](ai-platforms.md)**
 
-    - AI Optimizer for IBM LinuxONE
+    - AI Optimizer for LinuxONE
     - Red Hat OpenShift AI
     - watsonx.ai
     - watsonx.governance

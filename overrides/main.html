@@ -1,0 +1,6 @@
+{#- Override: loads the LinuxONE colour palette after the shared theme CSS, so mkdocs.yml (kept identical to AI on Z) does not change -#}
+{% extends "base.html" %}
+
+{% block extrahead %}
+  <link rel="stylesheet" href="{{ 'stylesheets/linuxone-palette.css' | url }}">
+{% endblock %}
